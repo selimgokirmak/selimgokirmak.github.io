@@ -1,28 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>How to Scrape Messe Frankfurt Exhibitor Lists (Download Exhibitor Data Automatically)</title>
-    <meta name="description" content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <link rel="canonical" href="https://selimgokirmak.github.io/blog-messe-frankfurt-exhibitor-list-scraper.html" />
-    <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Messe Frankfurt Exhibitor List Scraper — Skython" />
-    <meta property="og:description" content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <meta property="og:url" content="https://selimgokirmak.github.io/blog-messe-frankfurt-exhibitor-list-scraper.html" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Scrape Messe Frankfurt Exhibitor Lists (Download Exhibitor Data Automatically)</title>
+  <meta name="description"
+    content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <link rel="canonical" href="https://selimgokirmak.github.io/blog-messe-frankfurt-exhibitor-list-scraper.html" />
+  <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Messe Frankfurt Exhibitor List Scraper — Skython" />
-    <meta name="twitter:description" content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Messe Frankfurt Exhibitor List Scraper — Skython" />
+  <meta property="og:description"
+    content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:url" content="https://selimgokirmak.github.io/blog-messe-frankfurt-exhibitor-list-scraper.html" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Messe Frankfurt Exhibitor List Scraper — Skython" />
+  <meta name="twitter:description"
+    content="Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
 
-    <script type="application/ld+json">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -32,231 +38,514 @@
       "description": "Extract structured exhibitor data from Messe Frankfurt events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required.",
       "url": "https://selimgokirmak.github.io/blog-messe-frankfurt-exhibitor-list-scraper.html"
     }
-    </script>
-  </head>
-  <body data-slug="messe-frankfurt-exhibitor-list-scraper">
-    <header class="site-header">
-      <div class="container">
-        <div class="site-header__inner">
-          <a href="/" class="logo">
-            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-            Skython
-          </a>
-        </div>
-      </div>
-    </header>
+  </script>
+</head>
 
-    <!-- Detail Hero -->
-    <section class="detail-hero">
-      <div class="container">
-        <nav class="breadcrumb">
-          <a href="/">Home</a>
-          <span class="breadcrumb__sep">/</span>
-          <span>Messe Frankfurt Exhibitor List Scraper</span>
-        </nav>
-        <p class="detail-hero__label">Messe Frankfurt &middot; Trade Shows</p>
-        <h1 class="detail-hero__title">Messe Frankfurt Exhibitor List Scraper</h1>
-        <p class="detail-hero__desc">Extract structured exhibitor data from Messe Frankfurt exhibitions.</p>
-        <div class="detail-hero__actions" id="heroActions">
-          <a href="https://apify.com/skython/messe-frankfurt-exhibitor-list-scraper" target="_blank" rel="noopener" class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detail Body -->
+<body data-slug="messe-frankfurt-exhibitor-list-scraper">
+  <header class="site-header">
     <div class="container">
-      <div class="detail-body">
-        <main class="detail-content">
-          <!-- Overview -->
-          <section class="detail-section" id="overview">
-            <h2 class="detail-section__title">How to Scrape Messe Frankfurt Exhibitor Directories?</h2>
-            <div id="overviewContent">
-              <p>
-                Messe Frankfurt Exhibitor List Scraper connects to public Messe Frankfurt event pages and extracts the complete exhibitor directory as structured data.
-              </p>
-              <p>
-                Messe Frankfurt powers some of the largest trade show digital catalogs including events across manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and consumer goods industries.
-              </p>
-              <p>
-                The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV, EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, and social media links.
-              </p>
-            </div>
-            <h3 style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">Typical Use Cases</h3>
-            <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
-              <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
-              <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
-              <li class="pricing-feature">Track competitor presence across multiple industry events</li>
-              <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
-            </div>
-          </section>
-
-          <!-- Extracted Data -->
-          <section class="detail-section" id="extracted-data">
-            <h2 class="detail-section__title">Extracted Data Fields</h2>
-            <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.</p>
-            <div class="field-grid" id="fieldGrid">
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Company Name
-                </div>
-                <div class="field-card__desc">Official exhibitor or company name</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Address
-                </div>
-                <div class="field-card__desc">Full street address with city, state, zip, and country</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Website
-                </div>
-                <div class="field-card__desc">Exhibitor website URL</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Phone
-                </div>
-                <div class="field-card__desc">Exhibitor contact phone number</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Email
-                </div>
-                <div class="field-card__desc">Exhibitor contact email</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Social Media
-                </div>
-                <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Product Categories
-                </div>
-                <div class="field-card__desc">Product categories</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Booth Information
-                </div>
-                <div class="field-card__desc">Booth number, hall, and location details</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Example Output -->
-          <section class="detail-section" id="example-output">
-            <h2 class="detail-section__title">Example Output</h2>
-            <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
-            <div class="code-block">
-              <div class="code-block__header">
-                <span class="code-block__label">JSON</span>
-                <button class="code-block__copy" id="copyCode">Copy</button>
-              </div>
-              <pre><code id="exampleCode"></code></pre>
-            </div>
-          </section>
-
-          <!-- How It Works -->
-          <section class="detail-section" id="how-it-works">
-            <h2 class="detail-section__title">How It Works</h2>
-            <div class="steps" id="stepsContainer">
-              <div class="step">
-                <div class="step__number">Step 1</div>
-                <h3 class="step__title">Enter the Event URL</h3>
-                <p class="step__desc">Provide the URL of the Messe Frankfurt event exhibitor listing page.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 2</div>
-                <h3 class="step__title">Find Exhibitor Listings</h3>
-                <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 3</div>
-                <h3 class="step__title">Extract Exhibitor Profiles</h3>
-                <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 4</div>
-                <h3 class="step__title">Return Structured Data</h3>
-                <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API access.</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Supported Events -->
-          <section class="detail-section" id="supported-events">
-            <h2 class="detail-section__title">Supported Events</h2>
-            <p class="detail-section__lead">This scraper works with any public Messe Frankfurt event. Below is a selection of supported events.</p>
-            <div class="events-search">
-              <input type="text" class="search-input" id="eventsSearch" placeholder="Search events by event name or domain..." autocomplete="off" />
-            </div>
-            <div class="events-list" id="eventsList"></div>
-          </section>
-
-        </main>
-
-        <!-- Sidebar -->
-        <aside class="detail-sidebar">
-          <div class="sidebar-card">
-            <div class="sidebar-card__title">Scraper Details</div>
-            <dl>
-              <div><dt>Platform</dt><dd>Messe Frankfurt</dd></div>
-              <div><dt>Category</dt><dd>Trade Shows</dd></div>
-              <div><dt>Data Type</dt><dd>Exhibitor Data</dd></div>
-              <div><dt>Output Format</dt><dd>CSV, EXCEL, JSON</dd></div>
-            </dl>
-            <a href="https://apify.com/skython/messe-frankfurt-exhibitor-list-scraper" id="sidebarApifyUrl" target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
-          </div>
-        </aside>
+      <div class="site-header__inner">
+        <a href="/" class="logo">
+          <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+          Skython
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Related Scrapers -->
-    <section class="related-section">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-heading__title">Related Scrapers</h2>
-        </div>
-        <div class="scraper-grid" id="relatedGrid"></div>
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Messe Frankfurt Exhibitor List Scraper</span>
+      </nav>
+      <p class="detail-hero__label">Messe Frankfurt &middot; Trade Shows</p>
+      <h1 class="detail-hero__title">Messe Frankfurt Exhibitor List Scraper</h1>
+      <p class="detail-hero__desc">Extract structured exhibitor data from Messe Frankfurt exhibitions.</p>
+      <div class="detail-hero__actions" id="heroActions">
+        <a href="https://apify.com/skython/messe-frankfurt-exhibitor-list-scraper" target="_blank" rel="noopener"
+          class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__inner">
-          <div class="site-footer__brand">
-            <div class="site-footer__logo">
-              <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-              Skython
-            </div>
-            <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition Directories and other data sources. Browse the catalog and run scrapers on <a href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+  <!-- Detail Body -->
+  <div class="container">
+    <div class="detail-body">
+      <main class="detail-content">
+        <!-- Overview -->
+        <section class="detail-section" id="overview">
+          <h2 class="detail-section__title">How to Scrape Messe Frankfurt Exhibitor Directories?</h2>
+          <div id="overviewContent">
+            <p>
+              Messe Frankfurt Exhibitor List Scraper connects to public Messe Frankfurt event pages and extracts the
+              complete exhibitor directory as structured data.
+            </p>
+            <p>
+              Messe Frankfurt powers some of the largest trade show digital catalogs including events across
+              manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and
+              consumer goods industries.
+            </p>
+            <p>
+              The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV,
+              EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, and
+              social media links.
+            </p>
           </div>
-          <div class="site-footer__links">
-            <div class="footer-col">
-              <h4>Scrapers</h4>
-              <ul id="footerScraperList"></ul>
+          <h3
+            style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">
+            Typical Use Cases</h3>
+          <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
+            <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
+            <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
+            <li class="pricing-feature">Track competitor presence across multiple industry events</li>
+            <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
+          </div>
+        </section>
+
+        <!-- Extracted Data -->
+        <section class="detail-section" id="extracted-data">
+          <h2 class="detail-section__title">Extracted Data Fields</h2>
+          <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.
+          </p>
+          <div class="field-grid" id="fieldGrid">
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Company Name
+              </div>
+              <div class="field-card__desc">Official exhibitor or company name</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Address
+              </div>
+              <div class="field-card__desc">Full street address with city, state, zip, and country</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Website
+              </div>
+              <div class="field-card__desc">Exhibitor website URL</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Phone
+              </div>
+              <div class="field-card__desc">Exhibitor contact phone number</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Email
+              </div>
+              <div class="field-card__desc">Exhibitor contact email</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Social Media
+              </div>
+              <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Product Categories
+              </div>
+              <div class="field-card__desc">Product categories</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Booth Information
+              </div>
+              <div class="field-card__desc">Booth number, hall, and location details</div>
             </div>
           </div>
+        </section>
+
+        <!-- Example Output -->
+        <section class="detail-section" id="example-output">
+          <h2 class="detail-section__title">Example Output</h2>
+          <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__label">JSON</span>
+              <button class="code-block__copy" id="copyCode">Copy</button>
+            </div>
+            <pre><code id="exampleCode"></code></pre>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="detail-section" id="how-it-works">
+          <h2 class="detail-section__title">How It Works</h2>
+          <div class="steps" id="stepsContainer">
+            <div class="step">
+              <div class="step__number">Step 1</div>
+              <h3 class="step__title">Enter the Event URL</h3>
+              <p class="step__desc">Provide the URL of the Messe Frankfurt event exhibitor listing page.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 2</div>
+              <h3 class="step__title">Find Exhibitor Listings</h3>
+              <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 3</div>
+              <h3 class="step__title">Extract Exhibitor Profiles</h3>
+              <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 4</div>
+              <h3 class="step__title">Return Structured Data</h3>
+              <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API
+                access.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Supported Events -->
+        <section class="detail-section" id="supported-events">
+          <h2 class="detail-section__title">Supported Events</h2>
+          <p class="detail-section__lead">This scraper works with any public Messe Frankfurt event. Below is a selection
+            of supported events.</p>
+          <div class="events-search">
+            <input type="text" class="search-input" id="eventsSearch"
+              placeholder="Search events by event name or domain..." autocomplete="off" />
+          </div>
+          <div class="events-list" id="eventsList">
+            <div class="event-item"><a href="https://ambiente.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Ambiente 2026</div>
+                <div class="event-item__meta">https://ambiente.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://arminera.ar.messefrankfurt.com/buenosaires/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Arminera 2025</div>
+                <div class="event-item__meta">https://arminera.ar.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika-birmingham.uk.messefrankfurt.com/birmingham/en/exhibitors-products1.html"
+                target="_blank">
+                <div class="event-item__name">Automechanika Birmingham 2025</div>
+                <div class="event-item__meta">https://automechanika-birmingham.uk.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika-dubai.ae.messefrankfurt.com/dubai/en/exhibitor-list.html" target="_blank">
+                <div class="event-item__name">Automechanika Dubai 2026</div>
+                <div class="event-item__meta">https://automechanika-dubai.ae.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika-hcmc.hk.messefrankfurt.com/hochiminhcity/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Automechanika Ho Chi Minh City 2026</div>
+                <div class="event-item__meta">https://automechanika-hcmc.hk.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika-kualalumpur.hk.messefrankfurt.com/kualalumpur/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Automechanika Kuala Lumpur 2026</div>
+                <div class="event-item__meta">https://automechanika-kualalumpur.hk.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika.messefrankfurt.com/frankfurt/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Automechanika Frankfurt 2026</div>
+                <div class="event-item__meta">https://automechanika.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://automechanika.za.messefrankfurt.com/johannesburg/en/Exhibitors/2025_Exhibitors.html"
+                target="_blank">
+                <div class="event-item__name">Automechanika Johannesburg 2025</div>
+                <div class="event-item__meta">https://automechanika.za.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://beautyworld-japan-nagoya.jp.messefrankfurt.com/nagoya/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Beautyworld Japan Nagoya 2026</div>
+                <div class="event-item__meta">https://beautyworld-japan-nagoya.jp.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://beautyworld-riyadh.ksa.messefrankfurt.com/ksa/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Beautyworld Saudi Arabia 2025</div>
+                <div class="event-item__meta">https://beautyworld-riyadh.ksa.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://biel-light-building.ar.messefrankfurt.com/buenosaires/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">BIEL Light + Building Buenos Aires 2025</div>
+                <div class="event-item__meta">https://biel-light-building.ar.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://christmasworld.messefrankfurt.com/frankfurt/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Christmasworld 2026</div>
+                <div class="event-item__meta">https://christmasworld.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://creativeworld.messefrankfurt.com/frankfurt/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Creativeworld 2026</div>
+                <div class="event-item__meta">https://creativeworld.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://emv.mesago.com/stuttgart/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">EMV Stuttgart 2026</div>
+                <div class="event-item__meta">https://emv.mesago.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://eurobike.com/frankfurt/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Eurobike 2026</div>
+                <div class="event-item__meta">https://eurobike.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://expoferretera.ar.messefrankfurt.com/buenosaires/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">ExpoFerretera 2025</div>
+                <div class="event-item__meta">https://expoferretera.ar.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://formnext-sz.hk.messefrankfurt.com/shenzhen/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Formnext Asia Shenzhen 2026</div>
+                <div class="event-item__meta">https://formnext-sz.hk.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://formnext.mesago.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Formnext 2025</div>
+                <div class="event-item__meta">https://formnext.mesago.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com/guangzhou/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Guangzhou International Lighting 2026</div>
+                <div class="event-item__meta">https://guangzhou-international-lighting-exhibition.hk.messefrankfurt.com
+                </div>
+              </a></div>
+            <div class="event-item"><a href="https://heimtextil.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Heimtextil 2026</div>
+                <div class="event-item__meta">https://heimtextil.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://iffa.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">IFFA 2025</div>
+                <div class="event-item__meta">https://iffa.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://ina-paace-automechanika-mexico-city.us.messefrankfurt.com/mexico-city/en/showschedule/exhibitorsearch.html"
+                target="_blank">
+                <div class="event-item__name">INA PAACE Automechanika Mexico City 2026</div>
+                <div class="event-item__meta">https://ina-paace-automechanika-mexico-city.us.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://industriatextilexpo.ar.messefrankfurt.com/buenosaires/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Emitex, Simatex and Confemaq 2024</div>
+                <div class="event-item__meta">https://industriatextilexpo.ar.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://interiorlifestyle-tokyo.jp.messefrankfurt.com/tokyo/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Interior Lifestyle Tokyo 2026</div>
+                <div class="event-item__meta">https://interiorlifestyle-tokyo.jp.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://interpets-osaka.jp.messefrankfurt.com/osaka/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Interpets Osaka 2026</div>
+                <div class="event-item__meta">https://interpets-osaka.jp.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://intersec-saudiarabia.ksa.messefrankfurt.com/ksa/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Intersec Saudi Arabia 2025</div>
+                <div class="event-item__meta">https://intersec-saudiarabia.ksa.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://intersecglobal.ae.messefrankfurt.com/dubai/en/exhibitor-search/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Intersec Global 2026</div>
+                <div class="event-item__meta">https://intersecglobal.ae.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://intertextile-shanghai-apparel-fabrics-autumn.hk.messefrankfurt.com/shanghai/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Intertextile Shanghai Apparel Fabrics Autumn 2026</div>
+                <div class="event-item__meta">https://intertextile-shanghai-apparel-fabrics-autumn.hk.messefrankfurt.com
+                </div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Intertextile Shanghai Apparel Fabrics Spring 2026</div>
+                <div class="event-item__meta">https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com
+                </div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://intertextile-shenzhen.hk.messefrankfurt.com/shenzhen/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Intertextile Shenzhen 2026</div>
+                <div class="event-item__meta">https://intertextile-shenzhen.hk.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://ish.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">ISH 2025</div>
+                <div class="event-item__meta">https://ish.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://light-building-istanbul.tr.messefrankfurt.com/istanbul/en/exhibitors-products.html"
+                target="_blank">
+                <div class="event-item__name">Light + Intelligent Building Istanbul 2026</div>
+                <div class="event-item__meta">https://light-building-istanbul.tr.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://light-building.messefrankfurt.com/frankfurt/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Light + Building 2026</div>
+                <div class="event-item__meta">https://light-building.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://light-middle-east.ae.messefrankfurt.com/dubai/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Light + Intelligent Building Middle East 2026</div>
+                <div class="event-item__meta">https://light-middle-east.ae.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://motobike-istanbul.tr.messefrankfurt.com/istanbul/en/exhibitors-products.html"
+                target="_blank">
+                <div class="event-item__name">Motobike Istanbul 2026</div>
+                <div class="event-item__meta">https://motobike-istanbul.tr.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://nordstil.messefrankfurt.com/hamburg/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Nordstil 2026</div>
+                <div class="event-item__meta">https://nordstil.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://pcim.mesago.com/nuernberg/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">PCIM Expo 2026</div>
+                <div class="event-item__meta">https://pcim.mesago.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://pcimasia-shanghai.cn.messefrankfurt.com/shanghai/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">PCIM Asia Shanghai 2026</div>
+                <div class="event-item__meta">https://pcimasia-shanghai.cn.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://pls.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Prolight + Sound 2025</div>
+                <div class="event-item__meta">https://pls.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://sps.mesago.com/nuernberg/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">SPS 2026</div>
+                <div class="event-item__meta">https://sps.mesago.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://spsinchina.cn.messefrankfurt.com/guangzhou/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">SPS Guangzhou 2026</div>
+                <div class="event-item__meta">https://spsinchina.cn.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://techtextil-india.in.messefrankfurt.com/mumbai/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Techtextil India 2025</div>
+                <div class="event-item__meta">https://techtextil-india.in.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://techtextil.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Techtextil 2026</div>
+                <div class="event-item__meta">https://techtextil.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://tecnofidta.ar.messefrankfurt.com/buenos-aires/en/exhibitor-search.html" target="_blank">
+                <div class="event-item__name">Tecno Fidta 2026</div>
+                <div class="event-item__meta">https://tecnofidta.ar.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://texcare.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Texcare International 2024</div>
+                <div class="event-item__meta">https://texcare.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://texprocess.messefrankfurt.com/frankfurt/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">Texprocess 2026</div>
+                <div class="event-item__meta">https://texprocess.messefrankfurt.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://viatt.hk.messefrankfurt.com/hochiminhcity/en/exhibitor-search.html"
+                target="_blank">
+                <div class="event-item__name">VIATT 2026</div>
+                <div class="event-item__meta">https://viatt.hk.messefrankfurt.com</div>
+              </a></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card__title">Scraper Details</div>
+          <dl>
+            <div>
+              <dt>Platform</dt>
+              <dd>Messe Frankfurt</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>Trade Shows</dd>
+            </div>
+            <div>
+              <dt>Data Type</dt>
+              <dd>Exhibitor Data</dd>
+            </div>
+            <div>
+              <dt>Output Format</dt>
+              <dd>CSV, EXCEL, JSON</dd>
+            </div>
+          </dl>
+          <a href="https://apify.com/skython/messe-frankfurt-exhibitor-list-scraper" id="sidebarApifyUrl"
+            target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
         </div>
-        <div class="site-footer__bottom">
-          <span>&copy; 2026 Skython. All rights reserved.</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Scrapers -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Related Scrapers</h2>
+      </div>
+      <div class="scraper-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+            Skython
+          </div>
+          <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition
+            Directories and other data sources. Browse the catalog and run scrapers on <a
+              href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="footer-col">
+            <h4>Scrapers</h4>
+            <ul id="footerScraperList"></ul>
+          </div>
         </div>
       </div>
-    </footer>
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Skython. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
 
-    <script src="../data/scrapers.js"></script>
-    <script src="../js/scraper-detail.js"></script>
-  </body>
+  <script src="../data/scrapers.js"></script>
+  <script src="../js/scraper-detail.js"></script>
+</body>
+
 </html>

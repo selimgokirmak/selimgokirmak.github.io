@@ -496,6 +496,155 @@ window.SKYTHON_SCRAPERS = [
     events: [{name: 'Gitex Africa 2026', url: 'https://exhibitors.gitexafrica.com/gitex-africa-2026/Exhibitor', domain: 'https://exhibitors.gitexafrica.com/gitex-africa-2026'}, {name: 'Gitex Africa 2026', url: 'https://exhibitors.gitex.com/gitex-africa-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-africa-2026'}, {name: 'GITEX EUROPE 2026', url: 'https://exhibitors.gitexeurope.com/gitex-europe-2026/Exhibitor', domain: 'https://exhibitors.gitexeurope.com/gitex-europe-2026'}, {name: 'GITEX EUROPE 2026', url: 'https://exhibitors.gitex.com/gitex-europe-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-europe-2026'}, {name: 'GISEC Global 2026', url: 'https://exhibitors.gisec.ae/gisec-global-2026/Exhibitor', domain: 'https://exhibitors.gisec.ae/gisec-global-2026'}, {name: 'GISEC Global 2026', url: 'https://exhibitors.gitex.com/gisec-global-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gisec-global-2026'}, {name: 'Dubai International Boat Show 2026', url: 'https://exhibitors.gitex.com/dibs-2026/Exhibitor/', domain: 'https://exhibitors.gitex.com/dibs-2026'}, {name: 'Dubai International Boat Show 2026', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/dibs-2026/Exhibitor/', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/dibs-2026'}, {name: 'AI Everything GLOBAL 2026', url: 'https://exhibitors.gitex.com/ai-everything-global-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/ai-everything-global-2026'}, {name: 'AI Everything GLOBAL 2026', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/ai-everything-global-2026/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/ai-everything-global-2026'}, {name: 'GITEX GLOBAL 2025', url: 'https://exhibitors.gitex.com/gitex-global-2025/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-global-2025'}, {name: 'GITEX GLOBAL 2026', url: 'https://exhibitors.gitex.com/gitex-global-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-global-2026'}, {name: 'Fintech Surge 2025', url: 'https://exhibitors.gitex.com/fintech-surge-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/fintech-surge-2025'}, {name: 'Fintech Surge 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/fintech-surge-2025/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/fintech-surge-2025'}, {name: 'Future Blockchain Summit 2025', url: 'https://exhibitors.gitex.com/future-blockchain-summit-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/future-blockchain-summit-2025'}, {name: 'Future Blockchain Summit 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/future-blockchain-summit-2025/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/future-blockchain-summit-2025'}, {name: 'Dubai International Boat Show 2025', url: 'https://exhibitors.gitex.com/dibs-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/dibs-2025'}, {name: 'Dubai International Boat Show 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/dibs-2025/Exhibitor/', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/dibs-2025'}, {name: 'GITEX EUROPE 2025', url: 'https://exhibitors.gitex.com/gitex-europe-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/gitex-europe-2025'}, {name: 'GITEX EUROPE 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-europe-2025/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-europe-2025'}, {name: 'Expand North Star 2025', url: 'https://exhibitors.expandnorthstar.com/expand-north-star-2025/Exhibitor', domain: 'https://exhibitors.expandnorthstar.com/expand-north-star-2025'}, {name: 'Expand North Star 2025', url: 'https://exhibitors.gitex.com/expand-north-star-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/expand-north-star-2025'}, {name: 'AI Everything GLOBAL 2025', url: 'https://exhibitors.gitex.com/ai-everything-global-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/ai-everything-global-2025'}, {name: 'AI Everything GLOBAL 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/ai-everything-global-2025/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/ai-everything-global-2025'}, {name: 'Gitex Africa 2025', url: 'https://exhibitors.gitexafrica.com/gitex-africa-2025/Exhibitor', domain: 'https://exhibitors.gitexafrica.com/gitex-africa-2025'}, {name: 'Gitex Africa 2025', url: 'https://exhibitors.gitex.com/gitex-africa-2025/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-africa-2025'}, {name: 'Gulfood 2026', url: 'https://exhibitors.gulfood.com/gulfood-2026/Exhibitor', domain: 'https://exhibitors.gulfood.com/gulfood-2026'}, {name: 'Gulfood 2026', url: 'https://exhibitors.gitex.com/gulfood-2026/Exhibitor/', domain: 'https://exhibitors.gitex.com/gulfood-2026'}, {name: 'Gulfood Manufacturing 2025', url: 'https://exhibitors.gulfoodmanufacturing.com/gulfood-manufacturing-2025/Exhibitor', domain: 'https://exhibitors.gulfoodmanufacturing.com/gulfood-manufacturing-2025'}, {name: 'Gulfood Manufacturing 2025', url: 'https://exhibitors.gitex.com/gulfood-manufacturing-2025/Exhibitor/', domain: 'https://exhibitors.gitex.com/gulfood-manufacturing-2025'}, {name: 'Gitex Future Health Africa 2026', url: 'https://exhibitors.gitexfuturehealth.com/gitex-future-health-africa-2026/Exhibitor', domain: 'https://exhibitors.gitexfuturehealth.com/gitex-future-health-africa-2026'}, {name: 'Gitex Future Health Africa 2026', url: 'https://exhibitors.gitex.com/gitex-future-health-africa-2026/Exhibitor/', domain: 'https://exhibitors.gitex.com/gitex-future-health-africa-2026'}, {name: 'AI Everything Egypt 2026', url: 'https://exhibitors.aieverythingegypt.com/ai-mea-egypt-2026/Exhibitor', domain: 'https://exhibitors.aieverythingegypt.com/ai-mea-egypt-2026'}, {name: 'AI Everything Egypt 2026', url: 'https://exhibitors.gitex.com/ai-mea-egypt-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/ai-mea-egypt-2026'}, {name: 'Gitex Asia 2026', url: 'https://exhibitors.gitexasia.com/gitex-asia-2026/Exhibitor', domain: 'https://exhibitors.gitexasia.com/gitex-asia-2026'}, {name: 'Gitex Asia 2026', url: 'https://exhibitors.gitex.com/gitex-asia-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-asia-2026'}, {name: 'Gitex Nigeria 2025', url: 'https://exhibitors.gitex.com/gitex-nigeria-2025/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-nigeria-2025'}, {name: 'Gitex Nigeria 2025', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-nigeria-2025/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-nigeria-2025'}, {name: 'Gitex Nigeria 2026', url: 'https://exhibitors.gitex.com/gitex-nigeria-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gitex-nigeria-2026'}, {name: 'Gitex Nigeria 2026', url: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-nigeria-2026/Exhibitor', domain: 'https://exhibitors-dwtc.exhibitoronlinemanual.com/gitex-nigeria-2026'}, {name: 'Expand North Star 2026', url: 'https://exhibitors.expandnorthstar.com/expand-north-star-2026/Exhibitor', domain: 'https://exhibitors.expandnorthstar.com/expand-north-star-2026'}, {name: 'Expand North Star 2026', url: 'https://exhibitors.gitex.com/expand-north-star-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/expand-north-star-2026'}, {name: 'Gulfood Manufacturing 2026', url: 'https://exhibitors.gulfoodmanufacturing.com/gulfood-manufacturing-2026/Exhibitor', domain: 'https://exhibitors.gulfoodmanufacturing.com/gulfood-manufacturing-2026'}, {name: 'Gulfood Manufacturing 2026', url: 'https://exhibitors.gitex.com/gulfood-manufacturing-2026/Exhibitor', domain: 'https://exhibitors.gitex.com/gulfood-manufacturing-2026'}],
     apifyUrl: 'https://apify.com/skython/xporience-exhibitor-list-scraper-2',
     related: ['map-your-show-exhibitor-list-scraper', 'messe-duesseldorf-exhibitor-list-scraper', 'xporience-exhibitor-list-scraper']
+  },
+  {
+    id: 'afag-messe-exhibitor-list-scraper',
+    slug: 'afag-messe-exhibitor-list-scraper',
+    name: 'AFAG Messe Exhibitor List Scraper',
+    shortName: 'AFAG Messe Exhibitor List Scraper',
+    platform: 'AFAG Messe',
+    category: 'Trade Shows',
+    dataType: 'Exhibitor Data',
+    description: 'Extract structured exhibitor and company information from AFAG Messe events.',
+    exampleOutput: {
+      "exhibitor_profile_url": "https://www.interlift.de/en/exhibitor-search#/detail/BKG-Bunse-Aufzuge-GmbH--136835",
+      "company_name": "BKG Bunse Aufzüge GmbH",
+      "company_address": "Merseburger Str. 5, Paderborn, 33106, Germany",
+      "company_country": "Germany",
+      "company_website": "www.lifts.de",
+      "company_email": "bkg@lifts.de",
+      "company_phone": "+49-5251-1733-0",
+      "hall_stands": "Hall 3C | D402",
+      "co_exhibitors": "Ceita SRL Compressori Ed Impianti",
+      "contact_persons": [
+        {
+          "name": "Markus Reiling",
+          "email": "markus.****@lifts.de",
+          "position": "Vertriebsleitung",
+        }
+      ],
+      "product_categories": [
+        {
+          "title": "Elevators",
+          "subcategories": [
+            {
+              "title": "Small goods elevators",
+              "subcategories": null
+            },
+            {
+              "title": "Elevators for ships and yachts",
+              "subcategories": null
+            },
+            {
+              "title": "Elevators for freight transport",
+              "subcategories": null
+            }
+          ]
+        }
+      ]
+    },
+    events: [{name: 'akustika 2026', url: 'https://www.akustika-nuernberg.de/en/exhibitor-search#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.akustika-nuernberg.de'}, {name: 'Consumenta 2026', url: 'https://www.consumenta.de/ausstellerverzeichnis/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.consumenta.de'}, {name: 'eltec 2025', url: 'https://www.eltec-messe.de/ausstellerverzeichnis/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.eltec-messe.de'}, {name: 'Freizeit Touristik & Garten 2026', url: 'https://www.freizeitmesse.de/ausstellerverzeichnis/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.freizeitmesse.de'}, {name: 'HOGA 2027', url: 'https://www.hoga-messe.de/ausstellerverzeichnis/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.hoga-messe.de'}, {name: 'interlift 2027', url: 'https://www.interlift.de/en/exhibitor-search#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.interlift.de'}, {name: 'ITB Berlin 2026', url: 'https://www.itb.com/en/itb-berlin-for-visitors/exhibitor-list#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.itb.com'}, {name: 'SicherheitsExpo Berlin 2025', url: 'https://www.sicherheitsexpo.de/en/berlin/exhibitors/aussteller-exhibitors-2025/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.sicherheitsexpo.de'}, {name: 'SicherheitsExpo Munich 2026', url: 'https://www.sicherheitsexpo.de/en/exhibitors/aussteller-exhibitors-2026/#/suche/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.sicherheitsexpo.de'}, {name: 'Stone+tec 2026', url: 'https://www.stone-tec.com/en/exhibitor-search#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.stone-tec.com'}, {name: 'The Elevator Show 2026', url: 'https://www.elevatorshowdubai.com/en/aussteller-und-produktverzeichnis/#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.elevatorshowdubai.com'}, {name: 'Whiskey Messe 2026', url: 'https://www.whiskey-messe.de/en/exhibitor-search#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.whiskey-messe.de'}, {name: 'Grüne Woche 2026', url: 'https://www.gruenewoche.de/en/visit/our-exhibitors#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.gruenewoche.de'}, {name: 'Out Venture Berlin 2026', url: 'https://www.outventure-berlin.de/en/exhibitor-list#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=ALL', domain: 'https://www.outventure-berlin.de'}, {name: 'gedatec 2026', url: 'https://www.gedatec.berlin/en/visit/exhibitors-products#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.gedatec.berlin'}, {name: 'Bazaar Berlin 2026', url: 'https://www.bazaar-berlin.de/en/about/exhibitor-overview#/search/f=h-entity_orga;v_sg=0;v_fg=0;v_fpa=FUTURE', domain: 'https://www.bazaar-berlin.de'}],
+    apifyUrl: 'https://apify.com/skython/afag-messe-exhibitor-list-scraper',
+    related: ['map-your-show-exhibitor-list-scraper', 'messe-duesseldorf-exhibitor-list-scraper', 'messe-berlin-exhibitor-list-scraper']
+  },
+  {
+    id: 'messe-stuttgart-exhibitor-list-scraper',
+    slug: 'messe-stuttgart-exhibitor-list-scraper',
+    name: 'Messe Stuttgart Exhibitor List Scraper',
+    shortName: 'Messe Stuttgart Exhibitor List Scraper',
+    platform: 'Messe Stuttgart',
+    category: 'Trade Shows',
+    dataType: 'Exhibitor Data',
+    description: 'Extract structured exhibitor and company information from Messe Stuttgart events.',
+    exampleOutput: {
+      "exhibitor_profile_url": "https://www.messe-stuttgart.de/tc/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor/489189",
+      "company_name": "Atera GmbH",
+      "company_address": "Im Herrach 1, Leutkirch im Allgäu, BW, 88299, Germany",
+      "company_country": "Germany",
+      "company_website": "www.atera.de",
+      "company_email": "info@atera.de",
+      "company_phone": "+49 7561 - 9 83 44 - 0",
+      "social_url_linkedin": "https://de.linkedin.com/company/atera1963",
+      "social_url_instagram": "https://instagram.com/atera.adventures/",
+      "social_url_youtube": "https://youtube.com/@atera1963",
+      "social_url_pinterest": "https://pinterest.de/atera1963",
+      "hall_stands": "Hall 4 4L30",
+      "fairs": "Touristik & Caravaning Leipzig",
+      "contact_persons": [
+        {
+          "name": "Andreas Weber",
+          "email": "awe***@atera.de",
+          "phone": "+49 151 2153****",
+          "title": "Sales Manager"
+        }
+      ],
+      "product_categories": [
+        {
+          "title": "Fahrrad & Outdoor",
+          "subcategories": [
+            {
+              "title": "Bike",
+              "subcategories": [
+                {
+                  "title": "Bicycle racsystems",
+                  "subcategories": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    events: [{name: 'AMB 2026', url: 'https://www.messe-stuttgart.de/amb/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/amb'}, {name: 'Animal 2026', url: 'https://www.messe-stuttgart.de/animal/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/animal'}, {name: 'Bbq Days 2026', url: 'https://www.messe-stuttgart.de/bbq-days/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/bbq-days'}, {name: 'Biohacking Days 2026', url: 'https://www.messe-stuttgart.de/biohacking/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/biohacking'}, {name: 'Brawo 2026', url: 'https://www.messe-stuttgart.de/brawo/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/brawo'}, {name: 'CastForge 2026', url: 'https://www.messe-stuttgart.de/castforge/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/castforge'}, {name: 'CMT 2026', url: 'https://www.messe-stuttgart.de/cmt/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/cmt'}, {name: 'Fahrrad- & WanderReisen 2026', url: 'https://www.messe-stuttgart.de/fahrrad/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/fahrrad'}, {name: 'Good Choice 2026', url: 'https://www.messe-stuttgart.de/goodchoice//ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/goodchoice'}, {name: 'Familie & Heim 2026', url: 'https://www.messe-stuttgart.de/familie/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/familie'}, {name: 'Food Und Feines 2026', url: 'https://www.messe-stuttgart.de/food-feines/ausstellung/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/food-feines'}, {name: 'Garten 2026', url: 'https://www.messe-stuttgart.de/garten/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/garten'}, {name: 'GELATISSIMO 2026', url: 'https://www.messe-stuttgart.de/gelatissimo/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/gelatissimo'}, {name: 'GrindingHub 2026', url: 'https://www.grindinghub.de/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.grindinghub.de/en'}, {name: 'i-mobility 2026', url: 'https://www.messe-stuttgart.de/i-mobility/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/i-mobility'}, {name: 'infotage FACHDENTAL Frankfurt 2026', url: 'https://www.messe-stuttgart.de/infotagefachdental-frankfurt/ausstellung/unternehmen-produkte/ausstellerverzeichnis-der-infotage-fachdental-frankfurt-2026/#/exhibitor?eventIds=37736', domain: 'https://www.messe-stuttgart.de/infotagefachdental-frankfurt'}, {name: 'infotage FACHDENTAL Leipzig 2026', url: 'https://www.messe-stuttgart.de/infotagefachdental-leipzig/besucher/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/infotagefachdental-leipzig'}, {name: 'infotage FACHDENTAL München 2026', url: 'https://www.messe-stuttgart.de/infotagefachdental-muenchen/besucher/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/infotagefachdental-muenchen'}, {name: 'infotage FACHDENTAL Stuttgart 2026', url: 'https://www.messe-stuttgart.de/infotagefachdental-stuttgart/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/infotagefachdental-stuttgart'}, {name: 'interbad 2026', url: 'https://www.messe-stuttgart.de/interbad/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/interbad'}, {name: 'INTERGASTRA 2026', url: 'https://www.messe-stuttgart.de/intergastra/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/intergastra'}, {name: 'Invest 2026', url: 'https://www.messe-stuttgart.de/invest/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/invest'}, {name: 'Kreativ 2026', url: 'https://www.messe-stuttgart.de/kreativ/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/kreativ'}, {name: 'Marktdesgutengeschmacks 2026', url: 'https://www.messe-stuttgart.de/marktdesgutengeschmacks/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/marktdesgutengeschmacks'}, {name: 'medizin 2026', url: 'https://www.messe-stuttgart.de/medizin/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/medizin'}, {name: 'NORTEC', url: 'https://www.messe-stuttgart.de/nortec/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/nortec'}, {name: 'PFLEGE PLUS 2026', url: 'https://www.messe-stuttgart.de/pflege/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/pflege'}, {name: 'Quantum Effects 2026', url: 'https://www.messe-stuttgart.de/quantum-effects/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/quantum-effects'}, {name: 'R+T 2027', url: 'https://www.messe-stuttgart.de/r-t/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/r-t'}, {name: 'Reisen & Caravaning Hamburg 2026', url: 'https://www.messe-stuttgart.de/reisenhamburg/en/exhibition/exhibitors-products/online-exhibitor-directory-of-reisen-caravaning-hamburg-2026/#/exhibitor', domain: 'https://www.messe-stuttgart.de/reisenhamburg'}, {name: 'Selbstausbau 2026', url: 'https://www.messe-stuttgart.de/selbstausbau/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/selbstausbau'}, {name: 'Spielemesse 2026', url: 'https://www.messe-stuttgart.de/spielemesse/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/spielemesse'}, {name: 'Südback 2026', url: 'https://www.messe-stuttgart.de/suedback/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/suedback'}, {name: 'SÜFFA 2026', url: 'https://www.messe-stuttgart.de/sueffa/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/sueffa'}, {name: 'TecStyle Visions 2027', url: 'https://www.messe-stuttgart.de/tecstyle-visions/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/tecstyle-visions'}, {name: 'Therapro 2026', url: 'https://www.messe-stuttgart.de/therapro/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/therapro'}, {name: 'Touristik & Caravaning Leipzig 2025', url: 'https://www.messe-stuttgart.de/tc/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/tc'}, {name: 'Volta-X 2027', url: 'https://www.messe-stuttgart.de/volta-x/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/volta-x'}, {name: 'zukunfthaus 2026', url: 'https://www.messe-stuttgart.de/zukunfthaus/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor', domain: 'https://www.messe-stuttgart.de/zukunfthaus'}, {name: 'VISION 2026', url: 'https://www.messe-stuttgart.de/vision/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor', domain: 'https://www.messe-stuttgart.de/vision'}],
+    apifyUrl: 'https://apify.com/skython/messe-stuttgart-exhibitor-list-scraper',
+    related: ['map-your-show-exhibitor-list-scraper', 'messe-duesseldorf-exhibitor-list-scraper', 'messe-berlin-exhibitor-list-scraper']
+  },
+  {
+    id: 'messe-essen-exhibitor-list-scraper',
+    slug: 'messe-essen-exhibitor-list-scraper',
+    name: 'Messe Essen Exhibitor List Scraper',
+    shortName: 'Messe Essen Exhibitor List Scraper',
+    platform: 'Messe Essen',
+    category: 'Trade Shows',
+    dataType: 'Exhibitor Data',
+    description: 'Extract structured exhibitor and company information from Messe Essen events.',
+    exampleOutput: {
+      "exhibitor_profile_url": "https://www.ipm-essen.de/world-trade-fair/exhibitor-list/detail/abz-seeds-gourmet-strawberries--6f876",
+      "company_name": "ABZ Seeds - Gourmet Strawberries",
+      "company_address": "Vleetweg 12, NL 1619 PR Andijk",
+      "company_country": "NL",
+      "company_website": "http://www.abz-strawberry.nl",
+      "social_url_linkedin": "https://www.linkedin.com/company/abz-seeds-gourmet-strawberries/",
+      "social_url_facebook": "https://www.facebook.com/profile.php?id=100006888789935",
+      "social_url_instagram": "https://www.instagram.com/abz_strawberry/",
+      "social_url_youtube": "https://www.youtube.com/channel/UC747IT7CU3SOqYNKXD3YTIg",
+      "hall_stands": "Hall 1 Stand 1E38",
+      "contact_person": [
+        {
+          "name": "Ilona Smith",
+          "email": "ilona.****@abz-strawberry.nl",
+          "phone": "+31 63004****"
+        }
+      ],
+      "product_groups": [
+        {
+          "title": "Plants",
+          "subgroups": [
+            {
+              "title": "Flowering pot plants",
+              "subgroups": null
+            },
+            {
+              "title": "Vegetables",
+              "subgroups": null
+            }
+          ]
+        }
+      ]
+    },
+    events: [{name: 'REISE + CAMPING 2026', url: 'https://www.reise-camping.de/reise-camping/ausstellerliste/', domain: 'https://www.reise-camping.de'}, {name: 'SHK+E ESSEN 2026', url: 'https://www.shke-essen.de/sectoral-meeting-place/exhibitor-list/', domain: 'https://www.shke-essen.de'}, {name: 'METPACK 2026', url: 'https://www.metpack.de/market-leader/exhibitor-list/', domain: 'https://www.metpack.de'}, {name: 'IPM ESSEN 2026', url: 'https://www.ipm-essen.de/world-trade-fair/exhibitor-list/', domain: 'https://www.ipm-essen.de'}, {name: 'FAHRRAD ESSEN 2026', url: 'https://www.fahrrad-essen.de/wichtigste-fahrradmesse-in-nrw/ausstellerliste/', domain: 'https://www.fahrrad-essen.de'}, {name: 'SCHWEISSEN & SCHNEIDEN 2025', url: 'https://www.schweissen-schneiden.com/joining-cutting-surfacing/exhibitor-list/', domain: 'https://www.schweissen-schneiden.com'}, {name: 'SECURITY ESSEN 2026', url: 'https://www.security-essen.de/impetus_provider/exhibitor-list/', domain: 'https://www.security-essen.de'}, {name: 'MHH ERLEBNISWELTEN 2026', url: 'https://www.mhh-essen.de/nrws-groesste-verbrauchermesse/ausstellerliste/', domain: 'https://www.mhh-essen.de'}, {name: 'ESSEN MOTOR SHOW 2026', url: 'https://www.essen-motorshow.de/car-exhibition/exhibitor-list/', domain: 'https://www.essen-motorshow.de'}, {name: 'EURO Defence Expo 2026', url: 'https://www.eurodefenceexpo.de/defence-industry/exhibitor-list/', domain: 'https://www.eurodefenceexpo.de'}],
+    apifyUrl: 'https://apify.com/skython/messe-essen-exhibitor-list-scraper',
+    related: ['map-your-show-exhibitor-list-scraper', 'messe-duesseldorf-exhibitor-list-scraper', 'messe-berlin-exhibitor-list-scraper']
   }
 ];
 

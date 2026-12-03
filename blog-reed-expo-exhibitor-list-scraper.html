@@ -1,28 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>How to Scrape Reed Expo Exhibitor Lists (Download Exhibitor Data Automatically)</title>
-    <meta name="description" content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <link rel="canonical" href="https://selimgokirmak.github.io/blog-reed-expo-exhibitor-list-scraper.html" />
-    <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Reed Expo Exhibitor List Scraper — Skython" />
-    <meta property="og:description" content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <meta property="og:url" content="https://selimgokirmak.github.io/blog-reed-expo-exhibitor-list-scraper.html" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Scrape Reed Expo Exhibitor Lists (Download Exhibitor Data Automatically)</title>
+  <meta name="description"
+    content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <link rel="canonical" href="https://selimgokirmak.github.io/blog-reed-expo-exhibitor-list-scraper.html" />
+  <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Reed Expo Exhibitor List Scraper — Skython" />
-    <meta name="twitter:description" content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reed Expo Exhibitor List Scraper — Skython" />
+  <meta property="og:description"
+    content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:url" content="https://selimgokirmak.github.io/blog-reed-expo-exhibitor-list-scraper.html" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Reed Expo Exhibitor List Scraper — Skython" />
+  <meta name="twitter:description"
+    content="Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
 
-    <script type="application/ld+json">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -32,231 +38,712 @@
       "description": "Extract structured exhibitor data from Reed Expo events. Get company details, booth info, product categories and more as clean CSV, Excel or JSON. No coding required.",
       "url": "https://selimgokirmak.github.io/blog-reed-expo-exhibitor-list-scraper.html"
     }
-    </script>
-  </head>
-  <body data-slug="reed-expo-exhibitor-list-scraper">
-    <header class="site-header">
-      <div class="container">
-        <div class="site-header__inner">
-          <a href="/" class="logo">
-            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-            Skython
-          </a>
-        </div>
-      </div>
-    </header>
+  </script>
+</head>
 
-    <!-- Detail Hero -->
-    <section class="detail-hero">
-      <div class="container">
-        <nav class="breadcrumb">
-          <a href="/">Home</a>
-          <span class="breadcrumb__sep">/</span>
-          <span>Reed Expo Exhibitor List Scraper</span>
-        </nav>
-        <p class="detail-hero__label">Reed Expo &middot; Trade Shows</p>
-        <h1 class="detail-hero__title">Reed Expo Exhibitor List Scraper</h1>
-        <p class="detail-hero__desc">Extract structured exhibitor data from Reed Expo exhibitions.</p>
-        <div class="detail-hero__actions" id="heroActions">
-          <a href="https://apify.com/skython/reed-expo-exhibitor-list-scraper" target="_blank" rel="noopener" class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detail Body -->
+<body data-slug="reed-expo-exhibitor-list-scraper">
+  <header class="site-header">
     <div class="container">
-      <div class="detail-body">
-        <main class="detail-content">
-          <!-- Overview -->
-          <section class="detail-section" id="overview">
-            <h2 class="detail-section__title">How to Scrape Reed Expo Exhibitor Directories?</h2>
-            <div id="overviewContent">
-              <p>
-                Reed Expo Exhibitor List Scraper connects to public Reed Expo event pages and extracts the complete exhibitor directory as structured data.
-              </p>
-              <p>
-                Reed Expo powers some of the largest trade show digital catalogs including events across manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and consumer goods industries.
-              </p>
-              <p>
-                The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV, EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, and social media links.
-              </p>
-            </div>
-            <h3 style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">Typical Use Cases</h3>
-            <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
-              <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
-              <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
-              <li class="pricing-feature">Track competitor presence across multiple industry events</li>
-              <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
-            </div>
-          </section>
-
-          <!-- Extracted Data -->
-          <section class="detail-section" id="extracted-data">
-            <h2 class="detail-section__title">Extracted Data Fields</h2>
-            <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.</p>
-            <div class="field-grid" id="fieldGrid">
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Company Name
-                </div>
-                <div class="field-card__desc">Official exhibitor or company name</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Address
-                </div>
-                <div class="field-card__desc">Full street address with city, state, zip, and country</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Website
-                </div>
-                <div class="field-card__desc">Exhibitor website URL</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Phone
-                </div>
-                <div class="field-card__desc">Exhibitor contact phone number</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Email
-                </div>
-                <div class="field-card__desc">Exhibitor contact email</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Social Media
-                </div>
-                <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Product Categories
-                </div>
-                <div class="field-card__desc">Product categories</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Booth Information
-                </div>
-                <div class="field-card__desc">Booth number, hall, and location details</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Example Output -->
-          <section class="detail-section" id="example-output">
-            <h2 class="detail-section__title">Example Output</h2>
-            <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
-            <div class="code-block">
-              <div class="code-block__header">
-                <span class="code-block__label">JSON</span>
-                <button class="code-block__copy" id="copyCode">Copy</button>
-              </div>
-              <pre><code id="exampleCode"></code></pre>
-            </div>
-          </section>
-
-          <!-- How It Works -->
-          <section class="detail-section" id="how-it-works">
-            <h2 class="detail-section__title">How It Works</h2>
-            <div class="steps" id="stepsContainer">
-              <div class="step">
-                <div class="step__number">Step 1</div>
-                <h3 class="step__title">Enter the Event URL</h3>
-                <p class="step__desc">Provide the URL of the Reed Expo event exhibitor listing page.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 2</div>
-                <h3 class="step__title">Find Exhibitor Listings</h3>
-                <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 3</div>
-                <h3 class="step__title">Extract Exhibitor Profiles</h3>
-                <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 4</div>
-                <h3 class="step__title">Return Structured Data</h3>
-                <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API access.</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Supported Events -->
-          <section class="detail-section" id="supported-events">
-            <h2 class="detail-section__title">Supported Events</h2>
-            <p class="detail-section__lead">This scraper works with any public Reed Expo event. Below is a selection of supported events.</p>
-            <div class="events-search">
-              <input type="text" class="search-input" id="eventsSearch" placeholder="Search events by event name or domain..." autocomplete="off" />
-            </div>
-            <div class="events-list" id="eventsList"></div>
-          </section>
-
-        </main>
-
-        <!-- Sidebar -->
-        <aside class="detail-sidebar">
-          <div class="sidebar-card">
-            <div class="sidebar-card__title">Scraper Details</div>
-            <dl>
-              <div><dt>Platform</dt><dd>Reed Expo</dd></div>
-              <div><dt>Category</dt><dd>Trade Shows</dd></div>
-              <div><dt>Data Type</dt><dd>Exhibitor Data</dd></div>
-              <div><dt>Output Format</dt><dd>CSV, EXCEL, JSON</dd></div>
-            </dl>
-            <a href="https://apify.com/skython/reed-expo-exhibitor-list-scraper" id="sidebarApifyUrl" target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
-          </div>
-        </aside>
+      <div class="site-header__inner">
+        <a href="/" class="logo">
+          <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+          Skython
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Related Scrapers -->
-    <section class="related-section">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-heading__title">Related Scrapers</h2>
-        </div>
-        <div class="scraper-grid" id="relatedGrid"></div>
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Reed Expo Exhibitor List Scraper</span>
+      </nav>
+      <p class="detail-hero__label">Reed Expo &middot; Trade Shows</p>
+      <h1 class="detail-hero__title">Reed Expo Exhibitor List Scraper</h1>
+      <p class="detail-hero__desc">Extract structured exhibitor data from Reed Expo exhibitions.</p>
+      <div class="detail-hero__actions" id="heroActions">
+        <a href="https://apify.com/skython/reed-expo-exhibitor-list-scraper" target="_blank" rel="noopener"
+          class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__inner">
-          <div class="site-footer__brand">
-            <div class="site-footer__logo">
-              <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-              Skython
-            </div>
-            <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition Directories and other data sources. Browse the catalog and run scrapers on <a href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+  <!-- Detail Body -->
+  <div class="container">
+    <div class="detail-body">
+      <main class="detail-content">
+        <!-- Overview -->
+        <section class="detail-section" id="overview">
+          <h2 class="detail-section__title">How to Scrape Reed Expo Exhibitor Directories?</h2>
+          <div id="overviewContent">
+            <p>
+              Reed Expo Exhibitor List Scraper connects to public Reed Expo event pages and extracts the complete
+              exhibitor directory as structured data.
+            </p>
+            <p>
+              Reed Expo powers some of the largest trade show digital catalogs including events across manufacturing,
+              healthcare, construction, automotive, technology, energy, food & beverage, packaging, and consumer goods
+              industries.
+            </p>
+            <p>
+              The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV,
+              EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, and
+              social media links.
+            </p>
           </div>
-          <div class="site-footer__links">
-            <div class="footer-col">
-              <h4>Scrapers</h4>
-              <ul id="footerScraperList"></ul>
+          <h3
+            style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">
+            Typical Use Cases</h3>
+          <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
+            <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
+            <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
+            <li class="pricing-feature">Track competitor presence across multiple industry events</li>
+            <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
+          </div>
+        </section>
+
+        <!-- Extracted Data -->
+        <section class="detail-section" id="extracted-data">
+          <h2 class="detail-section__title">Extracted Data Fields</h2>
+          <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.
+          </p>
+          <div class="field-grid" id="fieldGrid">
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Company Name
+              </div>
+              <div class="field-card__desc">Official exhibitor or company name</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Address
+              </div>
+              <div class="field-card__desc">Full street address with city, state, zip, and country</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Website
+              </div>
+              <div class="field-card__desc">Exhibitor website URL</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Phone
+              </div>
+              <div class="field-card__desc">Exhibitor contact phone number</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Email
+              </div>
+              <div class="field-card__desc">Exhibitor contact email</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Social Media
+              </div>
+              <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Product Categories
+              </div>
+              <div class="field-card__desc">Product categories</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Booth Information
+              </div>
+              <div class="field-card__desc">Booth number, hall, and location details</div>
             </div>
           </div>
+        </section>
+
+        <!-- Example Output -->
+        <section class="detail-section" id="example-output">
+          <h2 class="detail-section__title">Example Output</h2>
+          <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__label">JSON</span>
+              <button class="code-block__copy" id="copyCode">Copy</button>
+            </div>
+            <pre><code id="exampleCode"></code></pre>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="detail-section" id="how-it-works">
+          <h2 class="detail-section__title">How It Works</h2>
+          <div class="steps" id="stepsContainer">
+            <div class="step">
+              <div class="step__number">Step 1</div>
+              <h3 class="step__title">Enter the Event URL</h3>
+              <p class="step__desc">Provide the URL of the Reed Expo event exhibitor listing page.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 2</div>
+              <h3 class="step__title">Find Exhibitor Listings</h3>
+              <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 3</div>
+              <h3 class="step__title">Extract Exhibitor Profiles</h3>
+              <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 4</div>
+              <h3 class="step__title">Return Structured Data</h3>
+              <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API
+                access.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Supported Events -->
+        <section class="detail-section" id="supported-events">
+          <h2 class="detail-section__title">Supported Events</h2>
+          <p class="detail-section__lead">This scraper works with any public Reed Expo event. Below is a selection of
+            supported events.</p>
+          <div class="events-search">
+            <input type="text" class="search-input" id="eventsSearch"
+              placeholder="Search events by event name or domain..." autocomplete="off" />
+          </div>
+          <div class="events-list" id="eventsList">
+            <div class="event-item"><a href="https://www.aircraftinteriorsexpo.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Aircraft Interiors Expo 2026</div>
+                <div class="event-item__meta">https://www.aircraftinteriorsexpo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.all-energy.com.au/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">All Energy Australia 2026</div>
+                <div class="event-item__meta">https://www.all-energy.com.au</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.aluminium-exhibition.com/germany/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">Aluminium Global Exhibition 2026</div>
+                <div class="event-item__meta">https://www.aluminium-exhibition.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.apmaritime.com/en-gb/be-a-part/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">APM (Asia Pasific Maritime) 2026</div>
+                <div class="event-item__meta">https://www.apmaritime.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.asls.co.kr/en-gb/show-info/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ASLS Korea 2026</div>
+                <div class="event-item__meta">https://www.asls.co.kr</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.barconvent.com/berlin/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Bar Convent Berlin 2026</div>
+                <div class="event-item__meta">https://www.barconvent.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.barconventbrooklyn.com/en-us/exhibitors-list/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Bar Convent Brooklyn 2026</div>
+                <div class="event-item__meta">https://www.barconventbrooklyn.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.barconvent.com/london/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Bar Convent London 2026</div>
+                <div class="event-item__meta">https://www.barconvent.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.beautyexpoaustralia.com.au/en-gb/brand-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Beauty Expo Australia 2026</div>
+                <div class="event-item__meta">https://www.beautyexpoaustralia.com.au</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.bex-asia.com/en-gb/Visit/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Bex Asia 2026</div>
+                <div class="event-item__meta">https://www.bex-asia.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.bigdataldn.com/en-gb/exhibitor-list.html#/" target="_blank">
+                <div class="event-item__name">Big Data London 2026</div>
+                <div class="event-item__meta">https://www.bigdataldn.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.bigdataparis.com/en-gb/exhibition/exposants.html#/"
+                target="_blank">
+                <div class="event-item__name">Bigdata &amp; Ai Paris 2026</div>
+                <div class="event-item__meta">https://www.bigdataparis.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.cannesyachtingfestival.com/en-gb/attend/exhibitors-list.html#/"
+                target="_blank">
+                <div class="event-item__name">Cannes Yachting Festival 2026</div>
+                <div class="event-item__meta">https://www.cannesyachtingfestival.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.chemspeceurope.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Chemspec Europe 2026</div>
+                <div class="event-item__meta">https://www.chemspeceurope.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.cosmexshow.com/en-gb/visitor-info/search-for-exhibitors.html#/"
+                target="_blank">
+                <div class="event-item__name">COSMEX 2026</div>
+                <div class="event-item__meta">https://www.cosmexshow.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.discoverisc.com/east/en-us/for-attendees/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">ISC East 2026</div>
+                <div class="event-item__meta">https://www.discoverisc.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.discoverisc.com/west/en-us/exhibitors/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">ISC West 2026</div>
+                <div class="event-item__meta">https://www.discoverisc.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.visionexpo.com/en-us/attend/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">Vision Expo 2026</div>
+                <div class="event-item__meta">https://www.visionexpo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.equipotel.com.br/pt-br/Expositores.html#/" target="_blank">
+                <div class="event-item__name">Equipotel 2026</div>
+                <div class="event-item__meta">https://www.equipotel.com.br</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.equitana.com/essen/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">EQUITANA Essen 2026</div>
+                <div class="event-item__meta">https://www.equitana.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.euroblech.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Euro Bleech 2026</div>
+                <div class="event-item__meta">https://www.euroblech.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.expobeautyshow.com/en-us/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">EBS Mexico 2026</div>
+                <div class="event-item__meta">https://www.expobeautyshow.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.expofac.mx/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">Expo Fac Farmacias 2026</div>
+                <div class="event-item__meta">https://www.expofac.mx</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.expoferretera.com.mx/en-gb/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">Expo Nacional Ferretera 2026</div>
+                <div class="event-item__meta">https://www.expoferretera.com.mx</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.expoferroviaria.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">EXPO Ferroviaria 2026</div>
+                <div class="event-item__meta">https://www.expoferroviaria.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.febrava.com.br/pt-br/Expositores.html#/" target="_blank">
+                <div class="event-item__name">Febrava 2025</div>
+                <div class="event-item__meta">https://www.febrava.com.br</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.fibo.com/arabia/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">FIBO Arabia 2026</div>
+                <div class="event-item__meta">https://www.fibo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.fibo.com/germany/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">FIBO Germany 2026</div>
+                <div class="event-item__meta">https://www.fibo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.fiee.com.br/pt-br/visitar/marcas-confirmadas.html#/"
+                target="_blank">
+                <div class="event-item__name">FIEE 2025</div>
+                <div class="event-item__meta">https://www.fiee.com.br</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.film-expo.com/en-gb/exhibitors/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">FILM&amp;TAPE EXPO 2026</div>
+                <div class="event-item__meta">https://www.film-expo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.globalgamingexpo.com/en-us/attend/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">G2E (Global Gaming Expo) 2026</div>
+                <div class="event-item__meta">https://www.globalgamingexpo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.gpce.com.au/perth/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">GPCE 2026</div>
+                <div class="event-item__meta">https://www.gpce.com.au</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.ibtmamericas.com/en-gb/exhibitors-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ibtm Americas 2026</div>
+                <div class="event-item__meta">https://www.ibtmamericas.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.ibtmworld.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ibtm World 2025</div>
+                <div class="event-item__meta">https://www.ibtmworld.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.ifexflowerexpo.com/en-gb/exhibitor-directory/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">IFEX 2026</div>
+                <div class="event-item__meta">https://www.ifexflowerexpo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.iftm.fr/en-gb/show/exhibitors.html#/" target="_blank">
+                <div class="event-item__name">iftm 2026</div>
+                <div class="event-item__meta">https://www.iftm.fr</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.igtmarket.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">IGTM 2025</div>
+                <div class="event-item__meta">https://www.igtmarket.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.iltm.com/asia-pacific/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ILTM Asia Pacific 2026</div>
+                <div class="event-item__meta">https://www.iltm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.iltm.com/cannes/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ILTM Cannes 2025</div>
+                <div class="event-item__meta">https://www.iltm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.iltm.com/north-america/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">ILTM North America 2026</div>
+                <div class="event-item__meta">https://www.iltm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.in-cosmetics.com/asia/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">in-cosmetics Asia 2026</div>
+                <div class="event-item__meta">https://www.in-cosmetics.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.in-cosmetics.com/global/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">in-cosmetics Global 2026</div>
+                <div class="event-item__meta">https://www.in-cosmetics.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.in-cosmetics.com/korea/en-gb/exhibitor-directory/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">in-cosmetics Korea 2026</div>
+                <div class="event-item__meta">https://www.in-cosmetics.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.in-cosmetics.com/latin-america/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">in-cosmetics latin america 2026</div>
+                <div class="event-item__meta">https://www.in-cosmetics.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.exposeguridadmexico.com/en-gb/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">EXPO SEGURIDAD MÉXICO 2026</div>
+                <div class="event-item__meta">https://www.exposeguridadmexico.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.interairportglobal.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">inter airport Global 2025</div>
+                <div class="event-item__meta">https://www.interairportglobal.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.itpartners.fr/en-gb/exhibitors-list.html#/" target="_blank">
+                <div class="event-item__name">IT Partners 2026</div>
+                <div class="event-item__meta">https://www.itpartners.fr</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.jagri-global.jp/tokyo/en-gb/search/2025/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">J-AGRI Gardex Tool Japan 2025</div>
+                <div class="event-item__meta">https://www.jagri-global.jp</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.jisshow.com/fall/en-us/attend/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">JIS FALL 2026</div>
+                <div class="event-item__meta">https://www.jisshow.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.jisshow.com/spring/en-us/attend/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">JIS SPRING 2027</div>
+                <div class="event-item__meta">https://www.jisshow.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.jws.ae/en/brand-directory.html#/" target="_blank">
+                <div class="event-item__name">JWS 2026</div>
+                <div class="event-item__meta">https://www.jws.ae</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.kormarine.com/en-gb/visitor/exhibitor_directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Kormarine 2025</div>
+                <div class="event-item__meta">https://www.kormarine.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://lasvegas.jckonline.com/en-us/about/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">JCK LasVegas 2026</div>
+                <div class="event-item__meta">https://lasvegas.jckonline.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://luxury.jckonline.com/en-us/exhibit/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">JCK Luxury 2026</div>
+                <div class="event-item__meta">https://luxury.jckonline.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.manufacturing-world.jp/kyushu/en-gb/search/2024/directory.html#/" target="_blank">
+                <div class="event-item__name">Manufacturing World Fukuoka 2024</div>
+                <div class="event-item__meta">https://www.manufacturing-world.jp</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.manufacturing-world.jp/nagoya/en-gb/search/2025/directory.html#/" target="_blank">
+                <div class="event-item__name">Manufacturing World Nagoya 2025</div>
+                <div class="event-item__meta">https://www.manufacturing-world.jp</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.manufacturing-world.jp/osaka/en-gb/search/2025/directory.html#/" target="_blank">
+                <div class="event-item__name">Manufacturing World Osaka 2025</div>
+                <div class="event-item__meta">https://www.manufacturing-world.jp</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.manufacturing-world.jp/tokyo/en-gb/search/2025/directory.html#/" target="_blank">
+                <div class="event-item__name">Manufacturing World Tokyo 2025</div>
+                <div class="event-item__meta">https://www.manufacturing-world.jp</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.mcexpocomfort.it/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Mostra Convegno Expocomfort (MCE) 2026</div>
+                <div class="event-item__meta">https://www.mcexpocomfort.it</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.medical-jpn.jp/tokyo/en-gb/search/2025/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Medical Japan Tokyo 2025</div>
+                <div class="event-item__meta">https://www.medical-jpn.jp</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.metalex.co.th/en-gb/visitor-info/search-for-exhibitors.html#/"
+                target="_blank">
+                <div class="event-item__name">Metalex 2026</div>
+                <div class="event-item__meta">https://www.metalex.co.th</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.nepconasia.com/en-gb/zszx/exhibitor-directory.html.html#/"
+                target="_blank">
+                <div class="event-item__name">Nepcon Asia 2026</div>
+                <div class="event-item__meta">https://www.nepconasia.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.nepconjapan.jp/autumn/en-gb/search/2025/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Nepcon Japan Tokyo 2025</div>
+                <div class="event-item__meta">https://www.nepconjapan.jp</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.nextech-week.jp/autumn/en-gb/search/25/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">NexTech Week 2025</div>
+                <div class="event-item__meta">https://www.nextech-week.jp</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.nhsconcepttocommerce.com/en-us/exhibit-hall/exhibitor-list.html#/" target="_blank">
+                <div class="event-item__name">NHS Concept To Commerce 2026</div>
+                <div class="event-item__meta">https://www.nhsconcepttocommerce.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.offshore-europe.co.uk/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Offshore Europe 2025</div>
+                <div class="event-item__meta">https://www.offshore-europe.co.uk</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.pgashow.com/en-us/show-info/exhibitor-list.html#/"
+                target="_blank">
+                <div class="event-item__name">PGA Show 2027</div>
+                <div class="event-item__meta">https://www.pgashow.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.pollutec.com/en-gb/who-is-coming/liste-exposants.html#/"
+                target="_blank">
+                <div class="event-item__name">pollutec 2025</div>
+                <div class="event-item__meta">https://www.pollutec.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.psi-messe.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">PSI 2026</div>
+                <div class="event-item__meta">https://www.psi-messe.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.quanchu.com.cn/en-gb/exhibitors/exhibitior-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">C-TOUCH &amp; DISPLAY SHENZHEN 2026</div>
+                <div class="event-item__meta">https://www.quanchu.com.cn</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.reedgiftfairs.com.au/melbourne/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">Reed Gift Fairs Melbourne 2026</div>
+                <div class="event-item__meta">https://www.reedgiftfairs.com.au</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.reedgiftfairs.com.au/sydney/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Reed Gift Fairs Sydney 2027</div>
+                <div class="event-item__meta">https://www.reedgiftfairs.com.au</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.renodays.com/fr-fr/qui-participe/les-exposants.html#/"
+                target="_blank">
+                <div class="event-item__name">Renodays 2026</div>
+                <div class="event-item__meta">https://www.renodays.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.salon-aps.com/en-gb/exhibitors/exhibitors-list.html#/"
+                target="_blank">
+                <div class="event-item__name">APS 2025</div>
+                <div class="event-item__meta">https://www.salon-aps.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.salonreeduca.com/en-gb/exhibitors/exhibitors-list.html#/"
+                target="_blank">
+                <div class="event-item__name">Reeduca 2026</div>
+                <div class="event-item__meta">https://www.salonreeduca.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.sitl.eu/en-gb/who-is-coming/exhibitors-list.html#/"
+                target="_blank">
+                <div class="event-item__name">SITL 2026</div>
+                <div class="event-item__meta">https://www.sitl.eu</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.supplychain-event.com/en-gb/who-is-coming/exhibitors-list.html#/" target="_blank">
+                <div class="event-item__name">SCE 2026</div>
+                <div class="event-item__meta">https://www.supplychain-event.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.topflotillas.com/es/directorio-proveedores.html#/"
+                target="_blank">
+                <div class="event-item__name">Top Flotillas 2026</div>
+                <div class="event-item__meta">https://www.topflotillas.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.viscomitalia.it/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">viscom Italia 2026</div>
+                <div class="event-item__meta">https://www.viscomitalia.it</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wasteexpoaustralia.com.au/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Waste Expo Australia 2026</div>
+                <div class="event-item__meta">https://www.wasteexpoaustralia.com.au</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.worldfutureenergysummit.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">World Future Energy Summit 2026</div>
+                <div class="event-item__meta">https://www.worldfutureenergysummit.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.world-hydrogen-summit.com/americas/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">Hydrogen Americas 2025</div>
+                <div class="event-item__meta">https://www.world-hydrogen-summit.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.world-hydrogen-summit.com/world/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">World Hydrogen Summit &amp; Exhibition 2026</div>
+                <div class="event-item__meta">https://www.world-hydrogen-summit.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.world-nuclear-exhibition.com/en-gb/wne-exhibitors/exhibitors-list-25.html#/"
+                target="_blank">
+                <div class="event-item__name">World Nuclear Exhibition 2025</div>
+                <div class="event-item__meta">https://www.world-nuclear-exhibition.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.worldtravelcateringexpo.com/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">World Travel Catering &amp; Onboard Services Expo 2026</div>
+                <div class="event-item__meta">https://www.worldtravelcateringexpo.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wsew.jp/autumn/en-gb/search/2025/directory.html#/"
+                target="_blank">
+                <div class="event-item__name">Smart Energy Week 2025</div>
+                <div class="event-item__meta">https://www.wsew.jp</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wtm.com/atm/en-gb/exhibitor-directory.html#/" target="_blank">
+                <div class="event-item__name">WTM Arabian Travel Market 2026</div>
+                <div class="event-item__meta">https://www.wtm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wtm.com/latin-america/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">WTM Latin America 2026</div>
+                <div class="event-item__meta">https://www.wtm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wtm.com/london/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">WTM London 2026</div>
+                <div class="event-item__meta">https://www.wtm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.wtm.com/spotlight-riyadh/en-gb/exhibitor-directory.html#/"
+                target="_blank">
+                <div class="event-item__name">WTM Spotlight Riyadh 2026</div>
+                <div class="event-item__meta">https://www.wtm.com</div>
+              </a></div>
+            <div class="event-item"><a href="https://www.expoprotection.com/en-gb/who-is-coming/exhibitors-list.html#/"
+                target="_blank">
+                <div class="event-item__name">Expoprotection 2026</div>
+                <div class="event-item__meta">https://www.expoprotection.com</div>
+              </a></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card__title">Scraper Details</div>
+          <dl>
+            <div>
+              <dt>Platform</dt>
+              <dd>Reed Expo</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>Trade Shows</dd>
+            </div>
+            <div>
+              <dt>Data Type</dt>
+              <dd>Exhibitor Data</dd>
+            </div>
+            <div>
+              <dt>Output Format</dt>
+              <dd>CSV, EXCEL, JSON</dd>
+            </div>
+          </dl>
+          <a href="https://apify.com/skython/reed-expo-exhibitor-list-scraper" id="sidebarApifyUrl" target="_blank"
+            rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
         </div>
-        <div class="site-footer__bottom">
-          <span>&copy; 2026 Skython. All rights reserved.</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Scrapers -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Related Scrapers</h2>
+      </div>
+      <div class="scraper-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+            Skython
+          </div>
+          <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition
+            Directories and other data sources. Browse the catalog and run scrapers on <a
+              href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="footer-col">
+            <h4>Scrapers</h4>
+            <ul id="footerScraperList"></ul>
+          </div>
         </div>
       </div>
-    </footer>
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Skython. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
 
-    <script src="../data/scrapers.js"></script>
-    <script src="../js/scraper-detail.js"></script>
-  </body>
+  <script src="../data/scrapers.js"></script>
+  <script src="../js/scraper-detail.js"></script>
+</body>
+
 </html>

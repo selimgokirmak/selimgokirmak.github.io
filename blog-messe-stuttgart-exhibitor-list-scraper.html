@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Scrape Messe Stuttgart Exhibitor Lists (Download Exhibitor Data Automatically)</title>
+  <meta name="description"
+    content="Extract structured exhibitor data from Messe Stuttgart events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <link rel="canonical" href="https://selimgokirmak.github.io/blog-messe-stuttgart-exhibitor-list-scraper.html" />
+  <link rel="shortcut icon" href="/images/skython-logo.png">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Messe Stuttgart Exhibitor List Scraper — Skython" />
+  <meta property="og:description"
+    content="Extract structured exhibitor data from Messe Stuttgart events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:url" content="https://selimgokirmak.github.io/blog-messe-stuttgart-exhibitor-list-scraper.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Messe Stuttgart Exhibitor List Scraper — Skython" />
+  <meta name="twitter:description"
+    content="Extract structured exhibitor data from Messe Stuttgart events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Messe Stuttgart Exhibitor List Scraper",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Extract structured exhibitor data from Messe Stuttgart events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required.",
+      "url": "https://selimgokirmak.github.io/blog-messe-stuttgart-exhibitor-list-scraper.html"
+    }
+  </script>
+</head>
+
+<body data-slug="messe-stuttgart-exhibitor-list-scraper">
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="/" class="logo">
+          <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+          Skython
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Messe Stuttgart Exhibitor List Scraper</span>
+      </nav>
+      <p class="detail-hero__label">Messe Stuttgart &middot; Trade Shows</p>
+      <h1 class="detail-hero__title">Messe Stuttgart Exhibitor List Scraper</h1>
+      <p class="detail-hero__desc">Extract structured exhibitor data from Messe Stuttgart exhibitions.</p>
+      <div class="detail-hero__actions" id="heroActions">
+        <a href="https://apify.com/skython/messe-stuttgart-exhibitor-list-scraper" target="_blank" rel="noopener"
+          class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Body -->
+  <div class="container">
+    <div class="detail-body">
+      <main class="detail-content">
+        <!-- Overview -->
+        <section class="detail-section" id="overview">
+          <h2 class="detail-section__title">How to Scrape Messe Stuttgart Exhibitor Directories?</h2>
+          <div id="overviewContent">
+            <p>
+              Messe Stuttgart Exhibitor List Scraper connects to public Messe Stuttgart event pages and extracts the
+              complete exhibitor directory as structured data.
+            </p>
+            <p>
+              Messe Stuttgart powers some of the largest trade show digital catalogs including events across
+              manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and
+              consumer goods industries.
+            </p>
+            <p>
+              The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV,
+              EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, and
+              social media links.
+            </p>
+          </div>
+          <h3
+            style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">
+            Typical Use Cases</h3>
+          <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
+            <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
+            <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
+            <li class="pricing-feature">Track competitor presence across multiple industry events</li>
+            <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
+          </div>
+        </section>
+
+        <!-- Extracted Data -->
+        <section class="detail-section" id="extracted-data">
+          <h2 class="detail-section__title">Extracted Data Fields</h2>
+          <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.
+          </p>
+          <div class="field-grid" id="fieldGrid">
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Company Name
+              </div>
+              <div class="field-card__desc">Official exhibitor or company name</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Address
+              </div>
+              <div class="field-card__desc">Full street address with city, state, zip, and country</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Website
+              </div>
+              <div class="field-card__desc">Exhibitor website URL</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Phone
+              </div>
+              <div class="field-card__desc">Exhibitor contact phone number</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Email
+              </div>
+              <div class="field-card__desc">Exhibitor contact email</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Social Media
+              </div>
+              <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Contact Persons
+              </div>
+              <div class="field-card__desc">Named representatives with name, email, phone, and title</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Product Categories
+              </div>
+              <div class="field-card__desc">Product categories</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Booth Information
+              </div>
+              <div class="field-card__desc">Booth number, hall, and location details</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Example Output -->
+        <section class="detail-section" id="example-output">
+          <h2 class="detail-section__title">Example Output</h2>
+          <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__label">JSON</span>
+              <button class="code-block__copy" id="copyCode">Copy</button>
+            </div>
+            <pre><code id="exampleCode"></code></pre>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="detail-section" id="how-it-works">
+          <h2 class="detail-section__title">How It Works</h2>
+          <div class="steps" id="stepsContainer">
+            <div class="step">
+              <div class="step__number">Step 1</div>
+              <h3 class="step__title">Enter the Event URL</h3>
+              <p class="step__desc">Provide the URL of the Messe Stuttgart event exhibitor listing page.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 2</div>
+              <h3 class="step__title">Find Exhibitor Listings</h3>
+              <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 3</div>
+              <h3 class="step__title">Extract Exhibitor Profiles</h3>
+              <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 4</div>
+              <h3 class="step__title">Return Structured Data</h3>
+              <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API
+                access.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Supported Events -->
+        <section class="detail-section" id="supported-events">
+          <h2 class="detail-section__title">Supported Events</h2>
+          <p class="detail-section__lead">This scraper works with any public Messe Stuttgart event. Below is a selection
+            of supported events.</p>
+          <div class="events-search">
+            <input type="text" class="search-input" id="eventsSearch"
+              placeholder="Search events by event name or domain..." autocomplete="off" />
+          </div>
+          <div class="events-list" id="eventsList">
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/amb/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">AMB 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/amb</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/animal/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Animal 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/animal</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/bbq-days/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Bbq Days 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/bbq-days</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/biohacking/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Biohacking Days 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/biohacking</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/brawo/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Brawo 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/brawo</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/castforge/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">CastForge 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/castforge</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/cmt/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">CMT 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/cmt</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/fahrrad/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Fahrrad- &amp; WanderReisen 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/fahrrad</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/goodchoice//ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Good Choice 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/goodchoice</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/familie/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Familie &amp; Heim 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/familie</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/food-feines/ausstellung/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Food Und Feines 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/food-feines</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/garten/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Garten 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/garten</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/gelatissimo/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">GELATISSIMO 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/gelatissimo</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.grindinghub.de/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">GrindingHub 2026</div>
+                <div class="event-item__meta">https://www.grindinghub.de/en</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/i-mobility/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">i-mobility 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/i-mobility</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/infotagefachdental-frankfurt/ausstellung/unternehmen-produkte/ausstellerverzeichnis-der-infotage-fachdental-frankfurt-2026/#/exhibitor?eventIds=37736"
+                target="_blank">
+                <div class="event-item__name">infotage FACHDENTAL Frankfurt 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/infotagefachdental-frankfurt</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/infotagefachdental-leipzig/besucher/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">infotage FACHDENTAL Leipzig 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/infotagefachdental-leipzig</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/infotagefachdental-muenchen/besucher/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">infotage FACHDENTAL München 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/infotagefachdental-muenchen</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/infotagefachdental-stuttgart/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">infotage FACHDENTAL Stuttgart 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/infotagefachdental-stuttgart</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/interbad/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">interbad 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/interbad</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/intergastra/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">INTERGASTRA 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/intergastra</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/invest/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Invest 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/invest</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/kreativ/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Kreativ 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/kreativ</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/marktdesgutengeschmacks/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Marktdesgutengeschmacks 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/marktdesgutengeschmacks</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/medizin/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">medizin 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/medizin</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/nortec/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">NORTEC</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/nortec</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/pflege/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">PFLEGE PLUS 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/pflege</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/quantum-effects/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Quantum Effects 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/quantum-effects</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/r-t/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">R+T 2027</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/r-t</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/reisenhamburg/en/exhibition/exhibitors-products/online-exhibitor-directory-of-reisen-caravaning-hamburg-2026/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Reisen &amp; Caravaning Hamburg 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/reisenhamburg</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/selbstausbau/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Selbstausbau 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/selbstausbau</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/spielemesse/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Spielemesse 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/spielemesse</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/suedback/en/exhibition/trade-fair-centre-exhibitor-index/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Südback 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/suedback</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/sueffa/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">SÜFFA 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/sueffa</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/tecstyle-visions/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">TecStyle Visions 2027</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/tecstyle-visions</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/therapro/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Therapro 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/therapro</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/tc/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Touristik &amp; Caravaning Leipzig 2025</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/tc</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/volta-x/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">Volta-X 2027</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/volta-x</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/zukunfthaus/ausstellung/unternehmen-produkte/ausstellerverzeichnis/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">zukunfthaus 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/zukunfthaus</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.messe-stuttgart.de/vision/en/exhibition/exhibitors-products/exhibitor-index/#/exhibitor"
+                target="_blank">
+                <div class="event-item__name">VISION 2026</div>
+                <div class="event-item__meta">https://www.messe-stuttgart.de/vision</div>
+              </a></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card__title">Scraper Details</div>
+          <dl>
+            <div>
+              <dt>Platform</dt>
+              <dd>Messe Stuttgart</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>Trade Shows</dd>
+            </div>
+            <div>
+              <dt>Data Type</dt>
+              <dd>Exhibitor Data</dd>
+            </div>
+            <div>
+              <dt>Output Format</dt>
+              <dd>CSV, EXCEL, JSON</dd>
+            </div>
+          </dl>
+          <a href="https://apify.com/skython/messe-stuttgart-exhibitor-list-scraper" id="sidebarApifyUrl"
+            target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Scrapers -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Related Scrapers</h2>
+      </div>
+      <div class="scraper-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+            Skython
+          </div>
+          <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition
+            Directories and other data sources. Browse the catalog and run scrapers on <a
+              href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="footer-col">
+            <h4>Scrapers</h4>
+            <ul id="footerScraperList"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Skython. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/scrapers.js"></script>
+  <script src="../js/scraper-detail.js"></script>
+</body>
+
+</html>

@@ -1,28 +1,35 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>How to Scrape Messe Düsseldorf Exhibitor Lists (Download Exhibitor Data Automatically)</title>
-    <meta name="description" content="Extract structured exhibitor data from Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <link rel="canonical" href="https://selimgokirmak.github.io/blog-messe-duesseldorf-exhibitor-list-scraper.html" />
-    <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Messe Düsseldorf Exhibitor List Scraper — Skython" />
-    <meta property="og:description" content="Extract structured exhibitor data from Map Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
-    <meta property="og:url" content="https://selimgokirmak.github.io/blog-messe-duesseldorf-exhibitor-list-scraper.html" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Scrape Messe Düsseldorf Exhibitor Lists (Download Exhibitor Data Automatically)</title>
+  <meta name="description"
+    content="Extract structured exhibitor data from Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <link rel="canonical" href="https://selimgokirmak.github.io/blog-messe-duesseldorf-exhibitor-list-scraper.html" />
+  <link rel="shortcut icon" href="/images/skython-logo.png">
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Messe Düsseldorf Exhibitor List Scraper — Skython" />
-    <meta name="twitter:description" content="Extract structured exhibitor data from Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Messe Düsseldorf Exhibitor List Scraper — Skython" />
+  <meta property="og:description"
+    content="Extract structured exhibitor data from Map Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
+  <meta property="og:url"
+    content="https://selimgokirmak.github.io/blog-messe-duesseldorf-exhibitor-list-scraper.html" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/style.css" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Messe Düsseldorf Exhibitor List Scraper — Skython" />
+  <meta name="twitter:description"
+    content="Extract structured exhibitor data from Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required." />
 
-    <script type="application/ld+json">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -32,245 +39,415 @@
       "description": "Extract structured exhibitor data from Messe Düsseldorf events. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. No coding required.",
       "url": "https://selimgokirmak.github.io/blog-messe-duesseldorf-exhibitor-list-scraper.html"
     }
-    </script>
-  </head>
-  <body data-slug="messe-duesseldorf-exhibitor-list-scraper">
-    <header class="site-header">
-      <div class="container">
-        <div class="site-header__inner">
-          <a href="/" class="logo">
-            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-            Skython
-          </a>
-        </div>
-      </div>
-    </header>
+  </script>
+</head>
 
-    <!-- Detail Hero -->
-    <section class="detail-hero">
-      <div class="container">
-        <nav class="breadcrumb">
-          <a href="/">Home</a>
-          <span class="breadcrumb__sep">/</span>
-          <span>Messe Düsseldorf Exhibitor List Scraper</span>
-        </nav>
-        <p class="detail-hero__label">Messe Düsseldorf &middot; Trade Shows</p>
-        <h1 class="detail-hero__title">Messe Düsseldorf Exhibitor List Scraper</h1>
-        <p class="detail-hero__desc">Extract structured exhibitor data from Messe Düsseldorf exhibitions.</p>
-        <div class="detail-hero__actions" id="heroActions">
-          <a href="https://apify.com/skython/messe-duesseldorf-exhibitor-list-scraper" target="_blank" rel="noopener" class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detail Body -->
+<body data-slug="messe-duesseldorf-exhibitor-list-scraper">
+  <header class="site-header">
     <div class="container">
-      <div class="detail-body">
-        <main class="detail-content">
-          <!-- Overview -->
-          <section class="detail-section" id="overview">
-            <h2 class="detail-section__title">How to Scrape Messe Düsseldorf Exhibitor Directories?</h2>
-            <div id="overviewContent">
-              <p>
-                Messe Düsseldorf Exhibitor List Scraper connects to public Messe Düsseldorf event pages and extracts the complete exhibitor directory as structured data.
-              </p>
-              <p>
-                Messe Düsseldorf powers some of the largest trade show digital catalogs including events across manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and consumer goods industries.
-              </p>
-              <p>
-                The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV, EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories, contact persons, and social media links.
-              </p>
-            </div>
-            <h3 style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">Typical Use Cases</h3>
-            <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
-              <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
-              <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
-              <li class="pricing-feature">Track competitor presence across multiple industry events</li>
-              <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
-            </div>
-          </section>
-
-          <!-- Extracted Data -->
-          <section class="detail-section" id="extracted-data">
-            <h2 class="detail-section__title">Extracted Data Fields</h2>
-            <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.</p>
-            <div class="field-grid" id="fieldGrid">
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Company Name
-                </div>
-                <div class="field-card__desc">Official exhibitor or company name</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Address
-                </div>
-                <div class="field-card__desc">Full street address with city, state, zip, and country</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Website
-                </div>
-                <div class="field-card__desc">Exhibitor website URL</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Phone
-                </div>
-                <div class="field-card__desc">Exhibitor contact phone number</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Email
-                </div>
-                <div class="field-card__desc">Exhibitor contact email</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Social Media
-                </div>
-                <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Description
-                </div>
-                <div class="field-card__desc">Company description from exhibitor profile</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Contact Persons
-                </div>
-                <div class="field-card__desc">Named representatives with name, email, phone, title, and social media links</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Product Categories
-                </div>
-                <div class="field-card__desc">Product categories</div>
-              </div>
-              <div class="field-card">
-                <div class="field-card__name">
-                  <span class="field-card__dot"></span>
-                  Booth Information
-                </div>
-                <div class="field-card__desc">Booth number, hall, and location details</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Example Output -->
-          <section class="detail-section" id="example-output">
-            <h2 class="detail-section__title">Example Output</h2>
-            <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
-            <div class="code-block">
-              <div class="code-block__header">
-                <span class="code-block__label">JSON</span>
-                <button class="code-block__copy" id="copyCode">Copy</button>
-              </div>
-              <pre><code id="exampleCode"></code></pre>
-            </div>
-          </section>
-
-          <!-- How It Works -->
-          <section class="detail-section" id="how-it-works">
-            <h2 class="detail-section__title">How It Works</h2>
-            <div class="steps" id="stepsContainer">
-              <div class="step">
-                <div class="step__number">Step 1</div>
-                <h3 class="step__title">Enter the Event URL</h3>
-                <p class="step__desc">Provide the URL of the Messe Düsseldorf event exhibitor listing page.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 2</div>
-                <h3 class="step__title">Find Exhibitor Listings</h3>
-                <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 3</div>
-                <h3 class="step__title">Extract Exhibitor Profiles</h3>
-                <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
-              </div>
-              <div class="step">
-                <div class="step__number">Step 4</div>
-                <h3 class="step__title">Return Structured Data</h3>
-                <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API access.</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Supported Events -->
-          <section class="detail-section" id="supported-events">
-            <h2 class="detail-section__title">Supported Events</h2>
-            <p class="detail-section__lead">This scraper works with public Messe Düsseldorf events. Below is a selection of supported events.</p>
-            <div class="events-search">
-              <input type="text" class="search-input" id="eventsSearch" placeholder="Search events by event name or domain..." autocomplete="off" />
-            </div>
-            <div class="events-list" id="eventsList"></div>
-          </section>
-
-        </main>
-
-        <!-- Sidebar -->
-        <aside class="detail-sidebar">
-          <div class="sidebar-card">
-            <div class="sidebar-card__title">Scraper Details</div>
-            <dl>
-              <div><dt>Platform</dt><dd>Messe Düsseldorf</dd></div>
-              <div><dt>Category</dt><dd>Trade Shows</dd></div>
-              <div><dt>Data Type</dt><dd>Exhibitor Data</dd></div>
-              <div><dt>Output Format</dt><dd>CSV, EXCEL, JSON</dd></div>
-            </dl>
-            <a href="https://apify.com/skython/messe-duesseldorf-exhibitor-list-scraper" id="sidebarApifyUrl" target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
-          </div>
-        </aside>
+      <div class="site-header__inner">
+        <a href="/" class="logo">
+          <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+          Skython
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Related Scrapers -->
-    <section class="related-section">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-heading__title">Related Scrapers</h2>
-        </div>
-        <div class="scraper-grid" id="relatedGrid"></div>
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Messe Düsseldorf Exhibitor List Scraper</span>
+      </nav>
+      <p class="detail-hero__label">Messe Düsseldorf &middot; Trade Shows</p>
+      <h1 class="detail-hero__title">Messe Düsseldorf Exhibitor List Scraper</h1>
+      <p class="detail-hero__desc">Extract structured exhibitor data from Messe Düsseldorf exhibitions.</p>
+      <div class="detail-hero__actions" id="heroActions">
+        <a href="https://apify.com/skython/messe-duesseldorf-exhibitor-list-scraper" target="_blank" rel="noopener"
+          class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__inner">
-          <div class="site-footer__brand">
-            <div class="site-footer__logo">
-              <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
-              Skython
-            </div>
-            <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition Directories and other data sources. Browse the catalog and run scrapers on <a href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+  <!-- Detail Body -->
+  <div class="container">
+    <div class="detail-body">
+      <main class="detail-content">
+        <!-- Overview -->
+        <section class="detail-section" id="overview">
+          <h2 class="detail-section__title">How to Scrape Messe Düsseldorf Exhibitor Directories?</h2>
+          <div id="overviewContent">
+            <p>
+              Messe Düsseldorf Exhibitor List Scraper connects to public Messe Düsseldorf event pages and extracts the
+              complete exhibitor directory as structured data.
+            </p>
+            <p>
+              Messe Düsseldorf powers some of the largest trade show digital catalogs including events across
+              manufacturing, healthcare, construction, automotive, technology, energy, food & beverage, packaging, and
+              consumer goods industries.
+            </p>
+            <p>
+              The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV,
+              EXCEL, JSON dataset with company profiles, contact information, booth assignments, product categories,
+              contact persons, and social media links.
+            </p>
           </div>
-          <div class="site-footer__links">
-            <div class="footer-col">
-              <h4>Scrapers</h4>
-              <ul id="footerScraperList"></ul>
+          <h3
+            style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">
+            Typical Use Cases</h3>
+          <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
+            <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
+            <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
+            <li class="pricing-feature">Track competitor presence across multiple industry events</li>
+            <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
+          </div>
+        </section>
+
+        <!-- Extracted Data -->
+        <section class="detail-section" id="extracted-data">
+          <h2 class="detail-section__title">Extracted Data Fields</h2>
+          <p class="detail-section__lead">The scraper extracts the following fields for each exhibitor in the directory.
+          </p>
+          <div class="field-grid" id="fieldGrid">
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Company Name
+              </div>
+              <div class="field-card__desc">Official exhibitor or company name</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Address
+              </div>
+              <div class="field-card__desc">Full street address with city, state, zip, and country</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Website
+              </div>
+              <div class="field-card__desc">Exhibitor website URL</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Phone
+              </div>
+              <div class="field-card__desc">Exhibitor contact phone number</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Email
+              </div>
+              <div class="field-card__desc">Exhibitor contact email</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Social Media
+              </div>
+              <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube links</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Description
+              </div>
+              <div class="field-card__desc">Company description from exhibitor profile</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Contact Persons
+              </div>
+              <div class="field-card__desc">Named representatives with name, email, phone, title, and social media links
+              </div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Product Categories
+              </div>
+              <div class="field-card__desc">Product categories</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Booth Information
+              </div>
+              <div class="field-card__desc">Booth number, hall, and location details</div>
             </div>
           </div>
+        </section>
+
+        <!-- Example Output -->
+        <section class="detail-section" id="example-output">
+          <h2 class="detail-section__title">Example Output</h2>
+          <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__label">JSON</span>
+              <button class="code-block__copy" id="copyCode">Copy</button>
+            </div>
+            <pre><code id="exampleCode"></code></pre>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="detail-section" id="how-it-works">
+          <h2 class="detail-section__title">How It Works</h2>
+          <div class="steps" id="stepsContainer">
+            <div class="step">
+              <div class="step__number">Step 1</div>
+              <h3 class="step__title">Enter the Event URL</h3>
+              <p class="step__desc">Provide the URL of the Messe Düsseldorf event exhibitor listing page.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 2</div>
+              <h3 class="step__title">Find Exhibitor Listings</h3>
+              <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 3</div>
+              <h3 class="step__title">Extract Exhibitor Profiles</h3>
+              <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 4</div>
+              <h3 class="step__title">Return Structured Data</h3>
+              <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API
+                access.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Supported Events -->
+        <section class="detail-section" id="supported-events">
+          <h2 class="detail-section__title">Supported Events</h2>
+          <p class="detail-section__lead">This scraper works with public Messe Düsseldorf events. Below is a selection
+            of supported events.</p>
+          <div class="events-search">
+            <input type="text" class="search-input" id="eventsSearch"
+              placeholder="Search events by event name or domain..." autocomplete="off" />
+          </div>
+          <div class="events-list" id="eventsList">
+            <div class="event-item"><a
+                href="https://www.aplusa-online.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">A+A 2025</div>
+                <div class="event-item__meta">https://www.aplusa-online.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.beauty-duesseldorf.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">Beauty Duesseldorf 2026</div>
+                <div class="event-item__meta">https://www.beauty-duesseldorf.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.boot.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">Boot Duesseldorf 2026</div>
+                <div class="event-item__meta">https://www.boot.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.caravan-salon.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">Caravan Salon 2026</div>
+                <div class="event-item__meta">https://www.caravan-salon.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.compamed-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">COMPAMED &amp; MEDICA 2026</div>
+                <div class="event-item__meta">https://www.compamed-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.drupa.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">drupa 2024</div>
+                <div class="event-item__meta">https://www.drupa.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.eurocis-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">EuroCIS 2025</div>
+                <div class="event-item__meta">https://www.eurocis-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.euroshop-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">EuroShop 2026</div>
+                <div class="event-item__meta">https://www.euroshop-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.gifa.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">GIFA 2023</div>
+                <div class="event-item__meta">https://www.gifa.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.glasstec-online.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">glasstec 2026</div>
+                <div class="event-item__meta">https://www.glasstec-online.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.interpack.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">interpack 2026</div>
+                <div class="event-item__meta">https://www.interpack.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.k-online.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">K Online 2025</div>
+                <div class="event-item__meta">https://www.k-online.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.medica-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">MEDICA &amp; COMPAMED 2026</div>
+                <div class="event-item__meta">https://www.medica-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.metec-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">METEC 2023</div>
+                <div class="event-item__meta">https://www.metec-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.newcast.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">NEWCAST 2023</div>
+                <div class="event-item__meta">https://www.newcast.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.prowein.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">ProWein 2026</div>
+                <div class="event-item__meta">https://www.prowein.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.rehacare.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">REHACARE 2026</div>
+                <div class="event-item__meta">https://www.rehacare.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.thermprocess-online.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">THERMPROCESS 2023</div>
+                <div class="event-item__meta">https://www.thermprocess-online.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.top-hair-international.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">TOP HAIR 2026</div>
+                <div class="event-item__meta">https://www.top-hair-international.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.tube-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">Tube Duesseldorf 2026</div>
+                <div class="event-item__meta">https://www.tube-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.valveworldexpo.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">VALVE WORLD EXPO 2026</div>
+                <div class="event-item__meta">https://www.valveworldexpo.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.wire-tradefair.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">wire Duesseldorf 2026</div>
+                <div class="event-item__meta">https://www.wire-tradefair.com</div>
+              </a></div>
+            <div class="event-item"><a
+                href="https://www.xponential-europe.com/vis/v1/en/search?ticket=g_u_e_s_t&amp;_query=&amp;f_type=profile"
+                target="_blank">
+                <div class="event-item__name">XPONENTIAL Europe 2026</div>
+                <div class="event-item__meta">https://www.xponential-europe.com</div>
+              </a></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card__title">Scraper Details</div>
+          <dl>
+            <div>
+              <dt>Platform</dt>
+              <dd>Messe Düsseldorf</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>Trade Shows</dd>
+            </div>
+            <div>
+              <dt>Data Type</dt>
+              <dd>Exhibitor Data</dd>
+            </div>
+            <div>
+              <dt>Output Format</dt>
+              <dd>CSV, EXCEL, JSON</dd>
+            </div>
+          </dl>
+          <a href="https://apify.com/skython/messe-duesseldorf-exhibitor-list-scraper" id="sidebarApifyUrl"
+            target="_blank" rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
         </div>
-        <div class="site-footer__bottom">
-          <span>&copy; 2026 Skython. All rights reserved.</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Scrapers -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Related Scrapers</h2>
+      </div>
+      <div class="scraper-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+            Skython
+          </div>
+          <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition
+            Directories and other data sources. Browse the catalog and run scrapers on <a
+              href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="footer-col">
+            <h4>Scrapers</h4>
+            <ul id="footerScraperList"></ul>
+          </div>
         </div>
       </div>
-    </footer>
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Skython. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
 
-    <script src="../data/scrapers.js"></script>
-    <script src="../js/scraper-detail.js"></script>
-  </body>
+  <script src="../data/scrapers.js"></script>
+  <script src="../js/scraper-detail.js"></script>
+</body>
+
 </html>
