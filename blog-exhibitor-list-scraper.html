@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Scrape Exhibitor Lists (Download Exhibitor Data Automatically)</title>
+  <meta name="description"
+    content="Extract structured exhibitor data from 30+ exhibition, trade fair, and event platforms worldwide — including Map Your Show, Koelnmesse, Messe Frankfurt, Messe Düsseldorf, Reed Expo, Messe Berlin, Informa Markets, Nürnberg Messe, Xporience, Ungerboeck, A2Z Events, Deutsche Messe, EasyFairs, Comexposium, and many more. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. Whether you're building B2B lead lists, researching companies, identifying potential business partners, or collecting exhibitor databases from international trade shows, this tool makes it easy to gather the data you need. No coding required." />
+  <link rel="canonical" href="https://selimgokirmak.github.io/blog-exhibitor-list-scraper.html" />
+  <link rel="shortcut icon" href="/images/skython-logo.png">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Exhibitor List Scraper — Global Exhibition & Trade Shows" />
+  <meta property="og:description"
+    content="Extract structured exhibitor data from 30+ exhibition, trade fair, and event platforms worldwide — including Map Your Show, Koelnmesse, Messe Frankfurt, Messe Düsseldorf, Reed Expo, Messe Berlin, Informa Markets, Nürnberg Messe, Xporience, Ungerboeck, A2Z Events, Deutsche Messe, EasyFairs, Comexposium, and many more. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. Whether you're building B2B lead lists, researching companies, identifying potential business partners, or collecting exhibitor databases from international trade shows, this tool makes it easy to gather the data you need. No coding required." />
+  <meta property="og:url" content="https://selimgokirmak.github.io/blog-exhibitor-list-scraper.html" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Exhibitor List Scraper — Global Exhibition & Trade Shows" />
+  <meta name="twitter:description"
+    content="Extract structured exhibitor data from 30+ exhibition, trade fair, and event platforms worldwide — including Map Your Show, Koelnmesse, Messe Frankfurt, Messe Düsseldorf, Reed Expo, Messe Berlin, Informa Markets, Nürnberg Messe, Xporience, Ungerboeck, A2Z Events, Deutsche Messe, EasyFairs, Comexposium, and many more. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. Whether you're building B2B lead lists, researching companies, identifying potential business partners, or collecting exhibitor databases from international trade shows, this tool makes it easy to gather the data you need. No coding required." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Exhibitor List Scraper — Global Exhibition & Trade Shows",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Extract structured exhibitor data from 30+ exhibition, trade fair, and event platforms worldwide — including Map Your Show, Koelnmesse, Messe Frankfurt, Messe Düsseldorf, Reed Expo, Messe Berlin, Informa Markets, Nürnberg Messe, Xporience, Ungerboeck, A2Z Events, Deutsche Messe, EasyFairs, Comexposium, and many more. Get company details, contact persons, booth info, product categories and more as clean CSV, Excel or JSON. Whether you're building B2B lead lists, researching companies, identifying potential business partners, or collecting exhibitor databases from international trade shows, this tool makes it easy to gather the data you need. No coding required.",
+      "url": "https://selimgokirmak.github.io/blog-exhibitor-list-scraper.html"
+    }
+  </script>
+</head>
+
+<body data-slug="exhibitor-list-scraper">
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a href="/" class="logo">
+          <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+          Skython
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Detail Hero -->
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Exhibitor List Scraper — Global Exhibition & Trade Shows</span>
+      </nav>
+      <p class="detail-hero__label">Exhibitor List Scraper — Global Exhibition & Trade Shows &middot; Trade Shows</p>
+      <h1 class="detail-hero__title">Exhibitor List Scraper — Global Exhibition & Trade Shows</h1>
+      <p class="detail-hero__desc">Extract structured exhibitor data from 30+ exhibition, trade fair, and event platforms worldwide — including Map Your Show, Koelnmesse, Messe Frankfurt, Messe Düsseldorf, Reed Expo, Messe Berlin, Informa Markets, Nürnberg Messe, Xporience, Ungerboeck, A2Z Events, Deutsche Messe, EasyFairs, Comexposium, and many more.</p>
+      <div class="detail-hero__actions" id="heroActions">
+        <a href="https://apify.com/skython/exhibitor-list-scraper" target="_blank" rel="noopener"
+          class="btn btn--primary btn--lg">View on Apify <span class="btn__arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Body -->
+  <div class="container">
+    <div class="detail-body">
+      <main class="detail-content">
+        <!-- Overview -->
+        <section class="detail-section" id="overview">
+          <h2 class="detail-section__title">How to Scrape Exhibitor Directories?</h2>
+          <div id="overviewContent">
+            <p>
+              This tool designed to collect exhibitor information from major exhibition organizers and event directory platforms across different industries and countries, this scraper provides a centralized solution for gathering global exhibitor data.
+            </p>
+            <p>
+              Collect structured exhibitor information, including company names, websites, booth numbers, contact persons, email addresses, phone numbers, and social media profiles.
+            </p>
+            <p>
+              Whether you're building B2B lead lists, researching companies, identifying potential business partners, or collecting exhibitor databases from international trade shows, this tool makes it easy to gather the data you need.
+            </p>
+            <p>
+              Perfect for B2B lead generation, sales prospecting, market research, event networking, and competitive analysis.
+            </p>
+            <p>
+              The scraper handles pagination automatically, resolves exhibitor detail pages, and returns a clean CSV,
+              EXCEL, JSON dataset with exhibitor data.
+            </p>
+          </div>
+          <h3
+            style="font-size:var(--font-size-lg);font-weight:var(--font-weight-semibold);margin:var(--space-6) 0 var(--space-4);">
+            Typical Use Cases</h3>
+          <div id="useCasesList" class="pricing-card__features" style="max-width:600px;">
+            <li class="pricing-feature">Build lead generation lists from trade show exhibitors</li>
+            <li class="pricing-feature">Enrich CRM records with exhibitor contact details and booth locations</li>
+            <li class="pricing-feature">Track competitor presence across multiple industry events</li>
+            <li class="pricing-feature">Analyze trade show trends and exhibitor demographics</li>
+          </div>
+        </section>
+
+        <!-- Extracted Data -->
+        <section class="detail-section" id="extracted-data">
+          <h2 class="detail-section__title">Extracted Data Fields</h2>
+          <p class="detail-section__lead">The scraper extracts the following fields(if available) for each exhibitor in the directory.
+          </p>
+          <div class="field-grid" id="fieldGrid">
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Company Name
+              </div>
+              <div class="field-card__desc">Official exhibitor or company name</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Address
+              </div>
+              <div class="field-card__desc">Full street address with city, state, zip, and country</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Website
+              </div>
+              <div class="field-card__desc">Exhibitor website URL</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Email
+              </div>
+              <div class="field-card__desc">Exhibitor Email address</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Phone
+              </div>
+              <div class="field-card__desc">Exhibitor contact phone number</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Social Media
+              </div>
+              <div class="field-card__desc">LinkedIn, Facebook, Instagram, Twitter, YouTube, TikTok links</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Description
+              </div>
+              <div class="field-card__desc">Company description from exhibitor profile</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Contact Persons
+              </div>
+              <div class="field-card__desc">Named representatives with name, email, phone, title, and social media links
+              </div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Product Categories
+              </div>
+              <div class="field-card__desc">Product categories</div>
+            </div>
+            <div class="field-card">
+              <div class="field-card__name">
+                <span class="field-card__dot"></span>
+                Booth Information
+              </div>
+              <div class="field-card__desc">Booth number, hall, and location details with optional booth dimensions
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Example Output -->
+        <section class="detail-section" id="example-output">
+          <h2 class="detail-section__title">Example Output</h2>
+          <p class="detail-section__lead">A sample of the JSON structure returned for each exhibitor.</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <span class="code-block__label">JSON</span>
+              <button class="code-block__copy" id="copyCode">Copy</button>
+            </div>
+            <pre><code id="exampleCode"></code></pre>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="detail-section" id="how-it-works">
+          <h2 class="detail-section__title">How It Works</h2>
+          <div class="steps" id="stepsContainer">
+            <div class="step">
+              <div class="step__number">Step 1</div>
+              <h3 class="step__title">Enter the Event URL</h3>
+              <p class="step__desc">Provide the URL of the trade show exhibitor listing page.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 2</div>
+              <h3 class="step__title">Find Exhibitor Listings</h3>
+              <p class="step__desc">The scraper discovers all exhibitor entries and navigates pagination automatically.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 3</div>
+              <h3 class="step__title">Extract Exhibitor Profiles</h3>
+              <p class="step__desc">Each exhibitor detail page is visited and all available fields are extracted.</p>
+            </div>
+            <div class="step">
+              <div class="step__number">Step 4</div>
+              <h3 class="step__title">Return Structured Data</h3>
+              <p class="step__desc">Results are compiled into clean CSV, EXCEL, JSON and delivered for download or API
+                access.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card__title">Scraper Details</div>
+          <dl>
+            <div>
+              <dt>Platform</dt>
+              <dd>Global / 30+ platforms</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>Trade Shows</dd>
+            </div>
+            <div>
+              <dt>Data Type</dt>
+              <dd>Exhibitor Data</dd>
+            </div>
+            <div>
+              <dt>Output Format</dt>
+              <dd>CSV, EXCEL, JSON</dd>
+            </div>
+          </dl>
+          <a href="https://apify.com/skython/exhibitor-list-scraper" id="sidebarApifyUrl" target="_blank"
+            rel="noopener" class="btn btn--primary">View on Apify &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Scrapers -->
+  <section class="related-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Related Scrapers</h2>
+      </div>
+      <div class="scraper-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">
+            <span class="logo__mark"><img src="/images/skython-logo.png" alt=""></span>
+            Skython
+          </div>
+          <p class="site-footer__desc">Production-ready web scrapers for Trade Shows, Expos, Fairs, Exhibition
+            Directories and other data sources. Browse the catalog and run scrapers on <a
+              href="https://apify.com/skython" target="_blank">Apify</a>.</p>
+        </div>
+        <div class="site-footer__links">
+          <div class="footer-col">
+            <h4>Scrapers</h4>
+            <ul id="footerScraperList"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Skython. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/scrapers.js"></script>
+  <script src="../js/scraper-detail.js"></script>
+</body>
+
+</html>
